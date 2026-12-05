@@ -80,3 +80,11 @@ Applications and bookmarks have compound MongoDB unique indexes. Application and
 ## Data model
 
 A company has multiple internships and employers. A user has many applications, bookmarks and OAuth identities. Internships and skills have a many-to-many relationship through `InternshipSkill`. A bookmark joins a student and internship. Model IDs use MongoDB ObjectIds and public URLs use readable slugs. Documents with relationships retain references by ObjectId, and the app rejects deletes that would break relevant references. See the [ERD](erd.png) and [Prisma schema](../prisma/schema.prisma).
+
+## Career Universe frontend
+
+The public experience uses an obsidian canvas, magenta light and a geometric sans-serif hierarchy. The homepage opens with a full-width career gateway and keeps the search in a readable part of the scene. Featured roles, field links, the application journey and company links use distinct arrangements. Operational workspaces use quieter surfaces and reserve accents for navigation and status.
+
+The homepage remains a Server Component. It sends only public field names and opening counts to `components/CareerScene.tsx`. Six CSS faces form a cube and three field links sit at different Z positions. Pointer input updates two CSS variables through one scheduled animation frame. Touch and reduced-motion users retain the same field links in a fixed view. The timeline uses a CSS view timeline to draw its progress line as it enters the viewport. Browsers that lack that feature show a complete line. There is no WebGL requirement or continuous animation loop.
+
+The catalogue submits search and filters to the existing server route through URL parameters. Active filters link back to the same route with a single parameter removed. The split authentication pages reuse the existing Credentials and Google actions and the validated callback. Password visibility changes only the input display. The forms use Google’s published dark sign-in artwork with the existing Auth.js action. Dashboard navigation, forms and table styles share the same theme and retain their existing role checks.

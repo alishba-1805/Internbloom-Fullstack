@@ -23,7 +23,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-30 focus:rounded-lg focus:bg-sage focus:px-4 focus:py-2 focus:font-semibold focus:text-forest">
           Skip to content
         </a>
-        <Navbar links={links} />
+        <Navbar links={links} showRegister={!user} />
         <main id="main-content" className="flex-1 pb-16">{children}</main>
         <Footer links={navLinks} />
       </body>

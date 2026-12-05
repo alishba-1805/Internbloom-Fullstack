@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function CompanyPage({ params }: Props) {
   const company = await readCompany((await params).id);
   return <>
-    <header className="page-band">
+    <header className="page-band company-profile-band">
       <div className="container-page space-y-5 py-9 md:py-12">
         <Link href="/companies" className="text-sm font-semibold text-leaf hover:underline">← All companies</Link>
         <div className="flex flex-wrap items-center gap-5">
@@ -35,9 +35,9 @@ export default async function CompanyPage({ params }: Props) {
         </div>
       </div>
     </header>
-    <div className="container-page grid gap-5 pt-8 md:grid-cols-2">
-      <section className="card"><h2 className="detail-title">About the company</h2><p className="leading-7">{company.description}</p></section>
-      <section className="card"><h2 className="detail-title">Working environment</h2><p className="leading-7">{company.culture}</p></section>
+    <div className="container-page company-profile-about grid gap-8 pt-8 md:grid-cols-2">
+      <section><h2 className="detail-title">About the company</h2><p className="leading-7">{company.description}</p></section>
+      <section><h2 className="detail-title">Working environment</h2><p className="leading-7">{company.culture}</p></section>
     </div>
     <section className="container-page pt-12">
       <div className="section-top"><h2>Open internships</h2></div>

@@ -5,20 +5,20 @@ export type SearchValues = Record<string, string | undefined>;
 
 export default function FilterBar({ values }: { values: SearchValues }) {
   return (
-    <form action="/internships" className="card space-y-4">
-      <div className="grid items-end gap-3 md:grid-cols-[1fr_auto_auto]">
-        <label className="label !mb-0">Title, company or skill
+    <form action="/internships" className="space-y-4">
+      <div className="catalog-filter-controls">
+        <label className="label !mb-0 catalog-filter-search">Title, company or skill
           <input name="q" defaultValue={values.q} maxLength={100} placeholder="Search internships" className="input mt-1" />
         </label>
-        <button type="submit" className="btn btn-primary">Search</button>
-        <Link href="/internships" className="btn btn-secondary">Reset</Link>
-      </div>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         <Select name="field" label="Field" initial={values.field} options={internshipFields.map((x) => [x, x])} empty="All fields" />
         <Select name="city" label="City" initial={values.city} options={cities.map((x) => [x, x])} empty="All cities" />
         <Select name="mode" label="Work arrangement" initial={values.mode} options={workModes.map((x) => [x, x])} empty="All arrangements" />
         <Select name="paid" label="Stipend" initial={values.paid} options={[["paid", "Paid"], ["unpaid", "Unpaid"]]} empty="Any stipend" />
         <Select name="sort" label="Sort by" initial={values.sort} options={[["stipend", "Highest stipend"], ["deadline", "Closing soon"]]} empty="Most recent" />
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <button type="submit" className="btn btn-primary grow">Search</button>
+        <Link href="/internships" className="btn btn-secondary">Reset</Link>
       </div>
     </form>
   );

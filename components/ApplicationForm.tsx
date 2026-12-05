@@ -17,7 +17,7 @@ export default function ApplicationForm({ internshipId }: { internshipId: string
         <p id="motivation-hint" className="mt-1 text-sm text-muted">Write 30–2,000 characters. {motivation.length} used.</p>
       </div>
       <label className="flex items-start gap-2 text-sm leading-6">
-        <input type="checkbox" className="mt-1 size-4 shrink-0 accent-forest" name="confirmed" checked={confirmed} required
+        <input type="checkbox" className="mt-1 size-4 shrink-0 accent-leaf" name="confirmed" checked={confirmed} required
           onChange={(event) => setConfirmed(event.target.checked)} />
         I confirm that my profile details are correct and can be shared with this company.
       </label>

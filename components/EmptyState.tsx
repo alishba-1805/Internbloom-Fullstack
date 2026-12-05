@@ -16,7 +16,7 @@ export default function EmptyState({
   onAction,
 }: EmptyStateProps) {
   return (
-    <div className="rounded-2xl border border-dashed border-line bg-white px-6 py-10 text-center">
+    <div className="rounded-2xl border border-dashed border-line bg-surface px-6 py-10 text-center">
       <Image
         src="/images/empty.svg"
         alt=""

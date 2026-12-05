@@ -35,9 +35,9 @@ Local verification covers the implementation. Publication, the submission video 
 | 29 | 3 | Secrets (DATABASE_URL, AUTH_SECRET, OAuth keys) live in .env, which is in .gitignore. Commit a .env.example with placeholder values instead. | .env.example and .gitignore | Inspect ignored paths and source package | Passed |
 | 30 | 3 | No password hashes or other sensitive fields in API responses. Use Prisma select to choose the fields you return. | lib/auth.ts and API select projections | Assert password hashes absent from API and session | Passed |
 | 31 | 3 | Friendly error pages, and no stack traces shown to users. | app/error.tsx and app/global-error.tsx | Inspect friendly generic errors and database-unavailable smoke test | Passed |
-| 32 | 3 | OAuth login (+3) | auth.ts and docs/DEPLOYMENT.md | Configure Google credentials, verify callback and email conflict | Pending |
+| 32 | 3 | OAuth login (+3) | auth.ts and [Release 2 verification](TEST_REPORT.md#release-2-google-oauth-and-provider-enabled-regression) | Verified Google callback, USER role, repeat identity, logout and duplicate registration denial | Passed |
 | 33 | 3 | A third role with its own pages and permissions (+2) | app/employer and domain scopes | Verify a distinct employer role and company isolation | Passed |
-| 34 | 3 | Image upload for records, for example with UploadThing or Cloudinary (+2) | lib/companies.ts and components/dashboard/CompanyEditor.tsx | Configure Cloudinary and verify the real upload | Pending |
+| 34 | 3 | Image upload for records, for example with UploadThing or Cloudinary (+2) | lib/companies.ts and components/dashboard/CompanyEditor.tsx | Verified real uploads, replacements, persistence, validation and company scope | Passed |
 | 35 | 3 | An AI feature with the Vercel AI SDK, such as a product Q&A chatbot or smart search over your data (+3) | Optional bonus left out of the selected 10-mark combination | No AI feature requested for implementation | Pending |
 | 36 | 3 | Deployed on Vercel with a hosted database, the live link working at grading time (+3) | docs/DEPLOYMENT.md | Publish separately, configure Atlas, and verify live URL | Pending |
 | 37 | 4 | Full source code. The GitHub/GitLab repo | [Semester repository](https://github.com/alishba-1805/Internbloom-Fullstack) and Release 1 source | Compare the local and remote `main` commit and inspect required files | Passed |
@@ -62,4 +62,4 @@ Local verification covers the implementation. Publication, the submission video 
 | 4 | Show the database and hashed passwords in Prisma Studio | Studio bundled with Prisma 6.19.3 | Browser verified collection reads, user bcrypt fields and InternshipSkill references. Record these in the video. | Passed |
 | 5 | Original work and explainable AI assistance | [Viva guide](VIVA_GUIDE.md) and README disclosure | Review the code with every member | Pending |
 
-The selected bonus set totals +10 available marks. The third role has passed locally (+2). Google OAuth (+3), Cloudinary (+2) and hosted Vercel/Atlas (+3) await verification. The AI option is unselected.
+The selected bonus set totals +10 available marks. The employer role (+2), Cloudinary (+2), and Google OAuth (+3) are verified with the Atlas-backed local app. The separate Vercel deployment and its hosted verification (+3) are pending. The AI option is unselected.

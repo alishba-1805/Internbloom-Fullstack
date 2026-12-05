@@ -252,9 +252,9 @@ test("public and student pages, responsive navigation, login feedback, and callb
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   const views: [string, string | RegExp][] = [
-    ["/", /Big careers begin/], ["/internships", "Find an internship"], ["/internships/frontend-web-intern", "Frontend Web Intern"],
+    ["/", /Your first role/], ["/internships", "Find an internship"], ["/internships/frontend-web-intern", "Frontend Web Intern"],
     ["/companies", "Company directory"], ["/companies/cedarbyte-labs", "CedarByte Labs"], ["/about", "About InternBloom"],
-    ["/login", "Welcome back."], ["/register", /Make room/],
+    ["/login", "Welcome back."], ["/register", /Create your student account/],
   ];
   for (const width of [375, 768, 1280, 1440]) {
     await page.setViewportSize({ width, height: 930 });
@@ -262,7 +262,7 @@ test("public and student pages, responsive navigation, login feedback, and callb
       await go(page, path, heading);
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
     }
-    await go(page, "/", /Big careers begin/);
+    await go(page, "/", /Your first role/);
     await page.screenshot({ path: `test-results/evidence/home-${width}.png`, fullPage: true });
   }
   await page.setViewportSize({ width: 375, height: 930 });
@@ -302,14 +302,18 @@ test("public and student pages, responsive navigation, login feedback, and callb
   await expect(page).toHaveURL(`${origin}/dashboard/saved`);
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(page).toHaveURL(`${origin}/`);
-  await go(page, "/register", /Make room/);
+  await go(page, "/register", /Create your student account/);
   await page.getByLabel("Full name").fill("Browser Registration QA");
   await page.getByLabel("Email address").fill(`browser-${Date.now()}@internbloom.example`);
   await page.getByLabel("Password", { exact: true }).fill(password);
-  await page.getByLabel("Confirm password").fill("unmatched value");
+  await page.getByRole("button", { name: "Show password", exact: true }).click();
+  await expect(page.getByLabel("Password", { exact: true })).toHaveAttribute("type", "text");
+  await page.getByRole("button", { name: "Hide password", exact: true }).click();
+  await expect(page.getByLabel("Password", { exact: true })).toHaveAttribute("type", "password");
+  await page.getByLabel("Confirm password", { exact: true }).fill("unmatched value");
   await page.getByRole("button", { name: "Create student account" }).click();
   await expect(page.getByText("The passwords do not match.", { exact: true })).toBeVisible();
-  await page.getByLabel("Confirm password").fill(password);
+  await page.getByLabel("Confirm password", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Create student account" }).click();
   await expect(page.getByText("Account created. Sign in to continue.", { exact: true })).toBeVisible();
   expect(errors).toEqual([]);

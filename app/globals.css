@@ -1,62 +1,80 @@
 @import "tailwindcss";
 @import "./internbloom.css";
+@import "./career-universe.css";
 
-/* InternBloom design tokens. Use them as bg-forest, text-muted and so on. */
 @theme {
-  --color-forest: #173f37;
-  --color-leaf: #32745b;
-  --color-sage: #d9e9b8;
-  --color-ivory: #f8f7f2;
-  --color-ink: #23312c;
-  --color-muted: #53655c;
-  --color-line: #e1e7e1;
-  --color-error: #b42318;
+  /* Keep the existing utility names so public pages and workspaces use the same palette. */
+  --color-forest: #f5efff;
+  --color-leaf: #f6a7d7;
+  --color-sage: #2c2032;
+  --color-ivory: #09080e;
+  --color-ink: #e9e2f6;
+  --color-muted: #bdb4cf;
+  --color-line: #3a2c40;
+  --color-error: #ff9ab4;
+  --color-surface: #17111e;
+  --color-cyan-glow: #84e5ff;
 
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-display: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-display: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 @layer base {
   html {
-    color-scheme: light;
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
   body {
-    background: var(--color-ivory);
+    background:
+      radial-gradient(ellipse at 79% 9%, #201126 0, transparent 34rem),
+      radial-gradient(ellipse at 8% 31%, #130e1a 0, transparent 29rem),
+      var(--color-ivory);
     color: var(--color-ink);
   }
 
-  /* Clear outline for keyboard users */
   :focus-visible {
-    outline: 3px solid var(--color-leaf);
-    outline-offset: 2px;
-  }
-
-  footer :focus-visible {
-    outline-color: var(--color-sage);
+    outline: 2px solid var(--color-cyan-glow);
+    outline-offset: 3px;
   }
 }
 
-/* Small set of shared classes so buttons, cards and inputs stay consistent */
 @layer components {
   .container-page {
     @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
   }
 
   .card {
-    @apply rounded-2xl border border-line bg-white p-5 shadow-sm;
+    @apply rounded-2xl border border-line p-5;
+    background: #18121f;
+    box-shadow: 0 12px 32px rgb(3 2 10 / 24%), inset 0 1px rgb(255 255 255 / 4%);
   }
 
   .btn {
-    @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg border px-5 py-2 text-center text-sm font-semibold transition-colors;
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg border px-5 py-2 text-center text-sm font-semibold;
+    transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
   }
 
   .btn-primary {
-    @apply border-forest bg-forest text-white hover:border-leaf hover:bg-leaf;
+    color: #180e28;
+    border-color: #ff9ed9;
+    background: #f48ac8;
+    box-shadow: 0 5px 20px rgb(255 91 171 / 16%);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    box-shadow: 0 5px 26px rgb(228 123 255 / 42%);
+    transform: translateY(-1px);
   }
 
   .btn-secondary {
-    @apply border-forest bg-white text-forest hover:bg-sage;
+    @apply border-line text-forest;
+    background: rgb(181 144 255 / 8%);
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    @apply border-leaf bg-sage;
   }
 
   .label {
@@ -64,6 +82,14 @@
   }
 
   .input {
-    @apply min-h-11 w-full rounded-lg border border-muted bg-white px-3 py-2 text-base text-ink aria-invalid:border-2 aria-invalid:border-error;
+    @apply min-h-11 w-full rounded-lg border px-3 py-2 text-base text-ink aria-invalid:border-2 aria-invalid:border-error;
+    background: #110d17;
+    border-color: #645780;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .input:focus {
+    @apply border-leaf;
+    box-shadow: 0 0 0 3px rgb(186 146 252 / 16%);
   }
 }

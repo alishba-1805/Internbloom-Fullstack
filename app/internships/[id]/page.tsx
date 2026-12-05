@@ -58,7 +58,7 @@ export default async function InternshipPage({ params }: Props) {
       </div>
     </header>
     <div className="container-page grid items-start gap-5 pt-8 lg:grid-cols-[2fr_1fr]">
-      <article className="card space-y-7 md:p-8">
+      <article className="role-detail-content space-y-7 md:pr-8">
         <section><h2 className="detail-title">About the role</h2><p className="leading-7">{row.description}</p></section>
         {[{ title: "Responsibilities", items: row.responsibilities }, { title: "Requirements", items: row.requirements }].map(({ title, items }) => (
           <section key={title}><h2 className="detail-title">{title}</h2>
@@ -69,7 +69,7 @@ export default async function InternshipPage({ params }: Props) {
           <ul className="flex flex-wrap gap-2">{row.skills.map(({ skill }) => <li className="skill-tag" key={skill.name}>{skill.name}</li>)}</ul>
         </section>
       </article>
-      <aside className="card space-y-4">
+      <aside className="card role-detail-aside space-y-4">
         <h2 className="detail-title">Internship details</h2>
         <dl className="space-y-2 text-sm">
           {[

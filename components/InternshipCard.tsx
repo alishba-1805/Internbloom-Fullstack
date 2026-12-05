@@ -4,9 +4,9 @@ import CompanyLogo from "@/components/CompanyLogo";
 import { formatStipend } from "@/lib/format";
 import type { Listing } from "@/lib/internships";
 
-export default function InternshipCard({ internship }: { internship: Listing }) {
+export default function InternshipCard({ internship, featured = false }: { internship: Listing; featured?: boolean }) {
   return (
-    <article className="card opportunity-card flex h-full flex-col">
+    <article className={["card opportunity-card flex h-full flex-col", featured && "featured-role"].filter(Boolean).join(" ")}>
       <div className="flex items-center gap-3">
         <CompanyLogo company={internship.company} />
         <p className="text-sm font-medium text-muted">{internship.company.name}</p>
@@ -15,7 +15,7 @@ export default function InternshipCard({ internship }: { internship: Listing }) 
         <Link className="hover:underline" href={`/internships/${internship.slug}`}>{internship.title}</Link>
       </h3>
       <p className="mt-2 text-sm text-muted">{internship.location} · {internship.workMode} · {internship.duration}</p>
-      <div className="mt-4"><FieldBadge field={internship.field} /></div>
+      <div className="mt-4"><FieldBadge field={internship.field} /></div>{featured && <p className="mt-5 max-w-prose text-muted leading-relaxed">{internship.description}</p>}
       <ul aria-label="Skills" className="mt-4 flex flex-wrap gap-2">
         {internship.skills.slice(0, 3).map(({ skill }) => (
           <li key={skill.name} className="rounded-md border border-line px-2 py-1 text-xs text-muted">{skill.name}</li>

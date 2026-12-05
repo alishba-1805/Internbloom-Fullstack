@@ -29,8 +29,8 @@ The production build and browser verification covered Credentials flows, stable 
 
 ## Handoff and submission
 
-- Employer bonus (+2) is implemented and verified locally. Google OAuth (+3), Cloudinary (+2) and Vercel with Atlas (+3) await live configuration and verification.
-- The shared baseline release uses the independent [semester GitHub repository](https://github.com/alishba-1805/Internbloom-Fullstack). Release attribution records the group leader’s publication of the shared baseline. Individual contributions require their own genuine development and review evidence. Vercel creation and provider configuration remain pending.
+- The employer role (+2), Google OAuth (+3), and Cloudinary (+2) were verified on the Atlas-backed local app. The separate Vercel deployment and hosted verification (+3) remain pending. [Release 2 results](TEST_REPORT.md)
+- The shared baseline release uses the independent [semester GitHub repository](https://github.com/alishba-1805/Internbloom-Fullstack). Release attribution records the group leader’s publication of the shared baseline. Individual contributions require their own genuine development and review evidence. Release 2 publication and deployment require authorization.
 - The candidate ZIP contains the complete local deliverables. The official submission still needs the group’s video, roll-number casing confirmation, and the grading links when available. [Demo guide](DEMO_GUIDE.md) · [Viva guide](VIVA_GUIDE.md) · [Checklist](REQUIREMENTS_CHECKLIST.md)
 - Confirm `prisma db push` and the versioned MongoDB schema history with the instructor in place of the required `migrate dev`. Prisma Studio 6.19.3 was verified locally, so a database-viewer substitution was unnecessary in the tested environment. Confirm the video filename on the portal.
 - Prisma 6 is out of maintenance and its CLI dependency advisory remains unresolved within this connector version. See the [audit results](TEST_REPORT.md). Hosted workflows require separate project credentials and synthetic grading data.

@@ -9,6 +9,7 @@ export default function Field({ name, label, initial = "", type = "text", choice
     required?: boolean; min?: number; max?: number; minLength?: number; maxLength?: number; autoComplete?: string }) {
   const id = useId();
   const [value, setValue] = useState(String(initial));
+  const [visible, setVisible] = useState(false);
   const shared = { id, name, required, value, className: "input", "aria-describedby": hint ? `${id}-hint` : undefined };
 
   return (
@@ -20,8 +21,13 @@ export default function Field({ name, label, initial = "", type = "text", choice
       </select> : type === "textarea" ?
         <textarea {...shared} rows={4} minLength={minLength} maxLength={maxLength} placeholder={placeholder}
           onChange={(event) => setValue(event.target.value)} /> :
-        <input {...shared} type={type} min={min} max={max} minLength={minLength} maxLength={maxLength}
-          autoComplete={autoComplete} placeholder={placeholder} onChange={(event) => setValue(event.target.value)} />}
+        <div className={type === "password" ? "password-control" : undefined}>
+          <input {...shared} type={visible ? "text" : type} min={min} max={max} minLength={minLength} maxLength={maxLength}
+            autoComplete={autoComplete} placeholder={placeholder} onChange={(event) => setValue(event.target.value)} />
+          {type === "password" && <button type="button" aria-controls={id}
+            aria-label={`${visible ? "Hide" : "Show"} ${label.toLowerCase()}`}
+            onClick={() => setVisible(!visible)}>{visible ? "Hide" : "Show"}</button>}
+        </div>}
       {hint && <p className="mt-1 text-sm text-muted" id={`${id}-hint`}>{hint}</p>}
     </div>
   );

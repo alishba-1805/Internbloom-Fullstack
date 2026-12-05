@@ -9,7 +9,7 @@ export default async function CompaniesPage() {
   return <>
     <PageHeader title="Company directory" description="Get to know the teams, their work, and the internships they offer. Companies are fictional demonstration records." />
     <div className="container-page pt-8">
-      {companies.length ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {companies.length ? <div className="company-directory grid gap-x-7 sm:grid-cols-2">
         {companies.map((company) => <CompanyCard key={company.id} company={company} internshipCount={company._count.internships} />)}
       </div> : <p className="card text-muted">There are no company profiles yet.</p>}
     </div>

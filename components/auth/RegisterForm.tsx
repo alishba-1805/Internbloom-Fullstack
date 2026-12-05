@@ -39,8 +39,8 @@ export default function RegisterForm({ callback }: { callback: string }) {
   }
 
   return (
-    <form onSubmit={submit} className="space-y-4">
-      <fieldset disabled={pending} className="space-y-4">
+    <form onSubmit={submit} className="space-y-2.5">
+      <fieldset disabled={pending} className="space-y-2.5">
         <Field name="name" label="Full name" autoComplete="name" minLength={2} maxLength={100} />
         <Field name="email" label="Email address" type="email" autoComplete="email" maxLength={254} />
         <Field name="password" label="Password" type="password" autoComplete="new-password" minLength={12} maxLength={72}

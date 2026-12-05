@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import CompanyCard from "@/components/CompanyCard";
+import CareerScene from "@/components/CareerScene";
+import CompanyLogo from "@/components/CompanyLogo";
 import InternshipCard from "@/components/InternshipCard";
 import { getCurrentUser } from "@/lib/auth";
 import { publicCompanies } from "@/lib/companies";
@@ -10,83 +11,118 @@ import { dashboardPath } from "@/lib/session-paths";
 
 export const metadata = { title: "InternBloom | Internships for students in Pakistan" };
 
+const journey = [
+  ["Discover opportunities", "Search by the work you want to do, the skills you already have, or the city where you study."],
+  ["Find the right match", "Compare work arrangements, stipends and requirements, then save the roles you want to revisit."],
+  ["Submit your application", "Complete your student profile and tell the employer what interests you about the role."],
+  ["Follow your progress", "See what you applied for and follow each decision from your workspace."],
+];
+
 export default async function HomePage() {
   const where = openListings();
-  const [featured, companies, total, groupedFields, user] = await Promise.all([
-    prisma.internship.findMany({ where, orderBy: [{ postedDate: "desc" }, { id: "desc" }], take: 3, select: listingFields }),
+  const [featured, companies, groups, user] = await Promise.all([
+    prisma.internship.findMany({ where, orderBy: [{ postedDate: "desc" }, { id: "desc" }], take: 4, select: listingFields }),
     publicCompanies(),
-    prisma.internship.count({ where }),
     prisma.internship.groupBy({ by: ["field"], where, _count: { _all: true }, orderBy: { field: "asc" } }),
     getCurrentUser(),
   ]);
+  const fields = groups.map(group => ({ name: group.field, count: group._count._all }));
+  const total = fields.reduce((count, field) => count + field.count, 0);
 
   return (
-    <>
-      <section className="hero">
-        <div className="container-page hero-grid">
-          <div>
-            <p className="section-kicker">Your first step towards more.</p>
-            <h1>Big careers begin with <em>small opportunities.</em></h1>
-            <p className="hero-copy">Find internships that fit your studies, your city, and your schedule. Built for university students in Pakistan.</p>
-            <form action="/internships" className="hero-search">
+    <div className="career-home">
+      <section className="career-hero" aria-labelledby="career-title">
+        <div className="career-hero-backdrop" aria-hidden="true">
+          <Image src="/images/career-universe.webp" alt="" fill sizes="100vw" preload />
+        </div>
+        <div className="career-hero-grid container-page">
+          <div className="career-hero-copy">
+            <p className="career-wordmark">Intern<span>Bloom</span></p>
+            <h1 id="career-title">Your first role.<br />A wider world.</h1>
+            <p className="career-intro">Explore internships in Pakistan and take your first step from university into work.</p>
+            <form action="/internships" className="career-search">
               <label className="sr-only" htmlFor="hero-search">Search by title, company or skill</label>
-              <input id="hero-search" name="q" maxLength={100} placeholder="Try React, design, or cybersecurity" />
-              <button className="btn btn-primary" type="submit">Find internships</button>
+              <input id="hero-search" className="input" name="q" maxLength={100} placeholder="Title, company or skill" />
+              <button className="btn btn-primary" type="submit">Find internships <span aria-hidden="true">↗</span></button>
             </form>
-            <Link href={user ? dashboardPath(user.role) : "/register"} className="hero-link">
-              {user ? "Open your workspace" : "Create your student account"} →
-            </Link>
+            <Link href="#new-opportunities" className="career-hero-jump"><span aria-hidden="true">↓</span> See what’s open</Link>
           </div>
-          <div className="hero-art">
-            <Image src="/images/hero.svg" alt="" width={560} height={460} preload className="h-auto w-full" />
-          </div>
+          <CareerScene fields={[...fields].sort((a, b) => b.count - a.count).slice(0, 3)} />
+        </div>
+        <div className="container-page career-index">
+          <span><strong>{total}</strong> open internships</span>
+          <span><strong>{fields.length}</strong> career fields</span>
+          <Link href="/companies"><strong>{companies.length}</strong> demo companies <span aria-hidden="true">↗</span></Link>
         </div>
       </section>
-      <div className="container-page">
-        <dl className="home-stats">
-          <div><dd>{total}</dd><dt>Open internships</dt></div>
-          <div><dd>{companies.length}</dd><dt>Demo companies</dt></div>
-          <div><dd>{groupedFields.length}</dd><dt>Career fields</dt></div>
-        </dl>
-      </div>
 
-      <section className="container-page pt-14 md:pt-20">
-        <div className="section-top">
-          <h2>Recently posted</h2>
-          <Link href="/internships">Browse all internships →</Link>
-        </div>
-        {featured.length ? <div className="grid gap-5 md:grid-cols-3">{featured.map((row) => <InternshipCard internship={row} key={row.id} />)}</div>
-          : <p className="card text-muted">There are no open internships right now. Check back for new listings.</p>}
+      <section id="new-opportunities" className="container-page career-section" aria-labelledby="recent-title">
+        <header className="career-section-head">
+          <h2 id="recent-title">Recently posted</h2>
+          <Link href="/internships">Browse all internships <span aria-hidden="true">↗</span></Link>
+        </header>
+        {featured.length ? <div className="featured-roles">
+          {featured.map((row, index) => <InternshipCard internship={row} key={row.id} featured={index === 0} />)}
+        </div> : <p className="text-muted">Check back for new internships.</p>}
       </section>
 
-      <section className="container-page pt-14">
-        <div className="section-top"><h2>Explore by field</h2></div>
-        {groupedFields.length ? <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {groupedFields.map((group) => <li key={group.field}>
-            <Link href={`/internships?field=${encodeURIComponent(group.field)}`} className="card compact-link">
-              <span>{group.field}</span><span className="text-sm text-leaf">{group._count._all} open →</span>
-            </Link>
+      <section className="career-fields-band" aria-labelledby="fields-title">
+        <div className="container-page career-section career-fields">
+          <header className="career-section-head">
+            <h2 id="fields-title">Explore by field</h2>
+            <p>Start with a subject you want to work in.</p>
+          </header>
+          {fields.length ? <ul className="career-field-list">
+            {fields.map(field => <li key={field.name}>
+              <Link href={`/internships?field=${encodeURIComponent(field.name)}`}>
+                <span className="field-coordinate" aria-hidden="true" />
+                <span>{field.name}</span>
+                <small>{field.count} open</small>
+                <span className="field-link-arrow" aria-hidden="true">↗</span>
+              </Link>
+            </li>)}
+          </ul> : <p className="text-muted">Career fields appear as new opportunities open.</p>}
+        </div>
+      </section>
+
+      <section className="container-page career-section career-journey" aria-labelledby="journey-title">
+        <header>
+          <h2 id="journey-title">From search to<br />first application.</h2>
+          <Link className="career-text-link" href="/internships">Start with a role <span aria-hidden="true">↗</span></Link>
+        </header>
+        <ol className="journey-line">
+          {journey.map(([title, copy], index) => <li key={title}>
+            <span className="journey-number" aria-hidden="true">0{index + 1}</span>
+            <div><h3>{title}</h3><p>{copy}</p></div>
           </li>)}
-        </ul> : <p className="text-muted">Career fields appear as new opportunities open.</p>}
+        </ol>
       </section>
 
-      <section className="container-page pt-14">
-        <div className="section-top"><h2>Meet the companies</h2><Link href="/companies">Company directory →</Link></div>
-        <div className="grid gap-5 md:grid-cols-3">
-          {companies.slice(0, 3).map((company) => <CompanyCard key={company.id} company={company} internshipCount={company._count.internships} />)}
-        </div>
+      <section className="container-page career-section" aria-labelledby="companies-title">
+        <header className="career-section-head">
+          <h2 id="companies-title">Meet the teams</h2>
+          <Link href="/companies">Company directory <span aria-hidden="true">↗</span></Link>
+        </header>
+        <ul className="career-company-list">
+          {companies.slice(0, 4).map(company => <li key={company.id}><Link href={`/companies/${company.slug}`}>
+            <CompanyLogo company={company} size={48} />
+            <span><strong>{company.name}</strong><small>{company.industry} · {company.location}</small></span>
+            <span>{company._count.internships} open <span aria-hidden="true">↗</span></span>
+          </Link></li>)}
+        </ul>
       </section>
 
-      <section className="container-page pt-14">
-        <div className="home-process">
-          <h2>From finding a role to following up</h2>
-          <div className="grid gap-5 md:grid-cols-3">
-            <div><h3>Find your fit</h3><p>Compare stipends, location, work arrangements, and the skills each role needs.</p></div>
-            <div><h3>Apply with your profile</h3><p>Add your university details once and explain your interest in each internship.</p></div>
-            <div><h3>Track your progress</h3><p>Open your workspace for a history of your submissions and decisions.</p></div>
+      <section className="career-closing">
+        <div className="container-page">
+          <h2>Ready to take<br />the first step?</h2>
+          <div>
+            <Link className="btn btn-primary" href={user ? dashboardPath(user.role) : "/register"}>
+              {user ? "Open your workspace" : "Create a student account"} <span aria-hidden="true">↗</span>
+            </Link>
+            {!user && <Link className="career-text-link" href="/login?callbackUrl=%2Femployer">Employer sign in <span aria-hidden="true">↗</span></Link>}
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

@@ -61,7 +61,7 @@ export default function AboutPage() {
 
       <section className="container-page pt-14">
         <SectionHeading title="Common problems and how we help" />
-        <ul className="grid gap-5 md:grid-cols-3">
+        <ul className="about-columns grid gap-5 md:grid-cols-3">
           {problems.map((item) => (
             <li key={item.title} className="card">
               <h3 className="text-lg font-semibold text-forest">
@@ -87,9 +87,9 @@ export default function AboutPage() {
 
       <section className="container-page pt-14">
         <SectionHeading title="Our team" />
-        <ul className="grid gap-5 md:grid-cols-3">
+        <ul className="about-columns grid gap-5 md:grid-cols-3">
           {team.map((member) => (
-            <li key={member.name} className="card text-center">
+            <li key={member.name} className="card">
               <h3 className="font-display text-xl text-forest">
                 {member.name}
               </h3>

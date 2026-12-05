@@ -24,6 +24,7 @@ Start with a dedicated synthetic database and an open listing that neither demo 
 | Alishba | [prisma/schema.prisma:37](../prisma/schema.prisma#L37), [123](../prisma/schema.prisma#L123), [134](../prisma/schema.prisma#L134) | Role field, relation fields, join and compound indexes |
 | Alishba | [lib/prisma.ts:5](../lib/prisma.ts#L5), [auth.ts:12](../auth.ts#L12), [auth.ts:45](../auth.ts#L45) | Shared client, bcrypt comparison and JWT callbacks |
 | Alishba | [proxy.ts:7](../proxy.ts#L7), [lib/auth.ts:24](../lib/auth.ts#L24), [app/api/internships/[id]/route.ts:9](../app/api/internships/%5Bid%5D/route.ts#L9) | Matcher and redirect, current database role, protected PATCH |
+| Amna | [Homepage](../app/page.tsx#L34), [CareerScene](../components/CareerScene.tsx#L8), [journey styles](../app/career-universe.css#L252) | Search, live field links, CSS perspective, scroll-linked progress and reduced motion |
 | Amna | [app/employer/company/page.tsx:10](../app/employer/company/page.tsx#L10), [components/dashboard/CompanyEditor.tsx:9](../components/dashboard/CompanyEditor.tsx#L9) | Direct assigned-company read, reusable form fields and feedback |
 | Amna | [lib/companies.ts:59](../lib/companies.ts#L59), [lib/companies.ts:70](../lib/companies.ts#L70) | Company update, logo validation and persistence |
 | Hafsa | [components/ApplicationForm.tsx:7](../components/ApplicationForm.tsx#L7), [app/actions/mutations.ts:29](../app/actions/mutations.ts#L29), [app/api/applications/route.ts:9](../app/api/applications/route.ts#L9) | Controlled form, mutation, route handler |
