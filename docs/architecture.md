@@ -1,0 +1,82 @@
+# Architecture
+
+InternBloom is a single App Router application. The public catalog reads MongoDB directly from async Server Components. Dashboard loaders use the same database client and scope reads to the current identity. Forms send writes through Server Actions. REST Route Handlers serve clients such as Postman and the registration form.
+
+```mermaid
+flowchart TD
+  Browser -->|Page request| Proxy
+  Proxy -->|Allowed| Page[Server Component]
+  Proxy -->|Sign in or workspace| Login[Auth pages and redirect]
+  Page -->|Private page| Actor[Load current user and role]
+  Browser -->|JSON request| API[Route Handler]
+  API -->|Private operation| Actor
+  Browser -->|Form submission| Action[Server Action]
+  Action --> Actor
+  Actor --> Domain[Validate input and enforce ownership]
+  Page -->|Public catalog| Query[Public database query]
+  Domain --> Prisma[Shared Prisma Client]
+  Query --> Prisma
+  Prisma --> MongoDB
+```
+
+## Authentication and authorisation
+
+```mermaid
+sequenceDiagram
+  participant B as Browser
+  participant A as Auth.js
+  participant P as Prisma
+  B->>A: Email and password through Credentials
+  A->>P: Find normalized email and select hash
+  A->>A: bcrypt.compare
+  A-->>B: Auth.js JWT session cookie
+  B->>A: Subsequent request with session cookie
+  A-->>B: Session identifies user and advisory role
+  Note over A,P: Private loaders and writes reload the actual database role
+```
+
+Authentication establishes identity. Authorisation decides whether that identity can read or change a particular record. The root `proxy.ts` handles early navigation. It normally reads the Auth.js session only and checks the current role if a role claim rejects a page the user may have gained access to. Each protected page, JSON handler and Server Action uses a fresh, selected database identity. Employer scope follows the authenticated account’s assigned `companyId`, and student scope uses the authenticated student’s `id`.
+
+Credentials sign-in selects the hash only inside the provider. The JWT session presents an ID and role. Google uses an official provider and an adapter-backed `Account` identity when configured. A new Google account receives the database’s USER default. The provider must supply a verified email. A conflicting existing email requires its original sign-in method. Google tokens are discarded by the account mapping.
+
+## Components, actions and request data
+
+A Server Component reads records and renders JSX on the server. A Server Action is a server-executed function called by an HTML form. A Route Handler processes HTTP methods and responds with JSON. Actions and handlers call the same permission and business logic modules in `lib/`. React state holds values currently entered in a form and displays submission status. Prisma writes persist successful operations across browser sessions.
+
+The registration form demonstrates a browser `fetch()` with a JSON request. The search form puts filters in the URL. Catalog reads use a validated Prisma filter and pagination. API mutations require the configured same-origin `Origin` and JSON content type. The HTTP adapter maps expected validation, conflicts and unauthorised operations to consistent JSON. Server Actions use Next.js origin handling and independently verify identity and ownership.
+
+## Listing and application workflows
+
+```mermaid
+flowchart LR
+  Draft --> Pending
+  Pending -->|Return for edits| Draft
+  Pending -->|Administrator approves| Published
+  Draft -->|Administrator publishes| Published
+  Published --> Closed
+  Closed -->|Reopen editing| Draft
+```
+
+Employers can edit drafts for their assigned company, submit them for moderation, return pending listings to draft, and close published listings. Administrators can update content and moderate any listing. Changing a company after listing creation is prohibited. The public list contains open published listings. Published detail pages remain available after the deadline and show that applications are closed. Closed, draft and pending details are excluded from public reads.
+
+```mermaid
+flowchart LR
+  Submitted --> Review[Under review]
+  Submitted --> Rejected
+  Review --> Shortlisted
+  Review --> Accepted
+  Review --> Rejected
+  Shortlisted --> Accepted
+  Shortlisted --> Rejected
+  Submitted --> Withdrawn
+  Review --> Withdrawn
+  Shortlisted --> Withdrawn
+```
+
+The student can withdraw their own application from Submitted, Under review or Shortlisted. Staff may review within their authorized scope. Accepted, Rejected and Withdrawn are terminal. An application snapshots the student’s current profile and stores every status change as an embedded timestamped event. One application per student and internship applies even after withdrawal.
+
+Applications and bookmarks have compound MongoDB unique indexes. Application and bookmark creation and internship deletion take a write on the same internship document inside a transaction. This coordinates their availability and relationship checks. Status updates compare the previous status before appending an event. Listings use a revision so a concurrent moderation or content change produces a conflict. Listing deletion requires a draft or closed listing with no saved records or application references.
+
+## Data model
+
+A company has multiple internships and employers. A user has many applications, bookmarks and OAuth identities. Internships and skills have a many-to-many relationship through `InternshipSkill`. A bookmark joins a student and internship. Model IDs use MongoDB ObjectIds and public URLs use readable slugs. Documents with relationships retain references by ObjectId, and the app rejects deletes that would break relevant references. See the [ERD](erd.png) and [Prisma schema](../prisma/schema.prisma).

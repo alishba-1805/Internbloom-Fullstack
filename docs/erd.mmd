@@ -1,0 +1,96 @@
+erDiagram
+    Company o|--o{ User : "employer assignment"
+    Company ||--o{ Internship : "posts"
+    User ||--o{ Account : "authenticates with"
+    User ||--o{ Application : "submits"
+    User ||--o{ SavedInternship : "bookmarks"
+    Internship ||--o{ Application : "receives"
+    Internship ||--o{ SavedInternship : "is bookmarked"
+    Internship ||--o{ InternshipSkill : "requires"
+    Skill ||--o{ InternshipSkill : "appears on"
+    User {
+        ObjectId id PK
+        String name
+        String email UK
+        DateTime emailVerified  "optional"
+        String image  "optional"
+        String passwordHash  "optional"
+        Role role
+        String university  "optional"
+        String degree  "optional"
+        Int semester  "optional"
+        ObjectId companyId FK "optional"
+        DateTime createdAt
+        DateTime updatedAt
+    }
+    Account {
+        ObjectId id PK
+        ObjectId userId FK
+        String type
+        String provider  "unique pair: provider, providerAccountId"
+        String providerAccountId  "unique pair: provider, providerAccountId"
+    }
+    Company {
+        ObjectId id PK
+        String slug UK
+        String name
+        String industry
+        String location
+        String logoUrl  "optional"
+        String logoPublicId  "optional"
+        String description
+        String culture
+        DateTime createdAt
+        DateTime updatedAt
+    }
+    Internship {
+        ObjectId id PK
+        String slug UK
+        ObjectId companyId FK
+        String title
+        String field
+        String location
+        String workMode
+        String duration
+        Int stipend
+        DateTime postedDate
+        DateTime deadline
+        String description
+        StringArray responsibilities
+        StringArray requirements
+        PublicationStatus publicationStatus
+        Int revision
+        DateTime createdAt
+        DateTime updatedAt
+    }
+    Skill {
+        ObjectId id PK
+        String name
+        String key UK
+    }
+    InternshipSkill {
+        ObjectId id PK
+        ObjectId internshipId FK "unique pair: internshipId, skillId"
+        ObjectId skillId FK "unique pair: internshipId, skillId"
+    }
+    Application {
+        ObjectId id PK
+        ObjectId userId FK "unique pair: userId, internshipId"
+        ObjectId internshipId FK "unique pair: userId, internshipId"
+        String fullName
+        String email
+        String university
+        String degree
+        Int semester
+        String motivation
+        ApplicationStatus status
+        StatusEventArray history
+        DateTime submittedAt
+        DateTime updatedAt
+    }
+    SavedInternship {
+        ObjectId id PK
+        ObjectId userId FK "unique pair: userId, internshipId"
+        ObjectId internshipId FK "unique pair: userId, internshipId"
+        DateTime createdAt
+    }

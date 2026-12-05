@@ -1,0 +1,166 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  EMPLOYER
+  ADMIN
+}
+
+enum PublicationStatus {
+  DRAFT
+  PENDING
+  PUBLISHED
+  CLOSED
+}
+
+enum ApplicationStatus {
+  SUBMITTED
+  UNDER_REVIEW
+  SHORTLISTED
+  ACCEPTED
+  REJECTED
+  WITHDRAWN
+}
+
+type StatusEvent {
+  status ApplicationStatus
+  at     DateTime
+}
+
+model User {
+  id            String            @id @default(auto()) @map("_id") @db.ObjectId
+  name          String
+  email         String            @unique
+  emailVerified DateTime?
+  image         String?
+  passwordHash  String?
+  role          Role              @default(USER)
+  university    String?
+  degree        String?
+  semester      Int?
+  companyId     String?           @db.ObjectId
+  company       Company?          @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  accounts      Account[]
+  applications  Application[]
+  saved         SavedInternship[]
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  @@index([companyId, role])
+}
+
+model Account {
+  id                String @id @default(auto()) @map("_id") @db.ObjectId
+  userId            String @db.ObjectId
+  user              User   @relation(fields: [userId], references: [id], onDelete: Restrict)
+  type              String
+  provider          String
+  providerAccountId String
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Company {
+  id           String       @id @default(auto()) @map("_id") @db.ObjectId
+  slug         String       @unique
+  name         String
+  industry     String
+  location     String
+  logoUrl      String?
+  logoPublicId String?
+  description  String
+  culture      String
+  employers    User[]
+  internships  Internship[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+}
+
+model Internship {
+  id                String            @id @default(auto()) @map("_id") @db.ObjectId
+  slug              String            @unique
+  companyId         String            @db.ObjectId
+  company           Company           @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  title             String
+  field             String
+  location          String
+  workMode          String
+  duration          String
+  stipend           Int
+  postedDate        DateTime          @default(now())
+  deadline          DateTime
+  description       String
+  responsibilities  String[]
+  requirements      String[]
+  publicationStatus PublicationStatus @default(DRAFT)
+  revision          Int               @default(0)
+  skills            InternshipSkill[]
+  applications      Application[]
+  saved             SavedInternship[]
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  @@index([companyId, publicationStatus])
+  @@index([publicationStatus, deadline])
+  @@index([publicationStatus, field, location, workMode])
+}
+
+model Skill {
+  id          String            @id @default(auto()) @map("_id") @db.ObjectId
+  name        String
+  key         String            @unique
+  internships InternshipSkill[]
+}
+
+model InternshipSkill {
+  id           String     @id @default(auto()) @map("_id") @db.ObjectId
+  internshipId String     @db.ObjectId
+  skillId      String     @db.ObjectId
+  internship   Internship @relation(fields: [internshipId], references: [id], onDelete: Restrict)
+  skill        Skill      @relation(fields: [skillId], references: [id], onDelete: Restrict)
+
+  @@unique([internshipId, skillId])
+  @@index([skillId])
+}
+
+model Application {
+  id           String            @id @default(auto()) @map("_id") @db.ObjectId
+  userId       String            @db.ObjectId
+  internshipId String            @db.ObjectId
+  user         User              @relation(fields: [userId], references: [id], onDelete: Restrict)
+  internship   Internship        @relation(fields: [internshipId], references: [id], onDelete: Restrict)
+  fullName     String
+  email        String
+  university   String
+  degree       String
+  semester     Int
+  motivation   String
+  status       ApplicationStatus @default(SUBMITTED)
+  history      StatusEvent[]
+  submittedAt  DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  @@unique([userId, internshipId])
+  @@index([internshipId, status])
+  @@index([userId, submittedAt])
+}
+
+model SavedInternship {
+  id           String     @id @default(auto()) @map("_id") @db.ObjectId
+  userId       String     @db.ObjectId
+  internshipId String     @db.ObjectId
+  user         User       @relation(fields: [userId], references: [id], onDelete: Restrict)
+  internship   Internship @relation(fields: [internshipId], references: [id], onDelete: Restrict)
+  createdAt    DateTime   @default(now())
+
+  @@unique([userId, internshipId])
+  @@index([internshipId])
+}

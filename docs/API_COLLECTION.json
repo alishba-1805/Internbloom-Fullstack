@@ -1,0 +1,941 @@
+{
+  "info": {
+    "name": "InternBloom Full-Stack API",
+    "description": "Use the Auth.js cookie setup in docs/API.md. Populate variables using synthetic data.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "companySlug",
+      "value": "cedarbyte-labs",
+      "type": "string"
+    },
+    {
+      "key": "internshipSlug",
+      "value": "frontend-web-intern",
+      "type": "string"
+    },
+    {
+      "key": "companyId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "listingId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "openInternshipId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "otherApplicationId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "applicationId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "savedId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "futureDate",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "newStudentEmail",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "studentPassword",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Catalog and registration",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/register",
+            "description": "Public. 201: Safe USER profile. Common errors: 400, 403, 409.",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Synthetic Student\",\"email\":\"{{newStudentEmail}}\",\"password\":\"{{studentPassword}}\",\"confirmPassword\":\"{{studentPassword}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List internships",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/internships",
+            "description": "Public. 200: items, total, page, pages. Common errors: 400.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Search internships",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/internships?q=security&field=Cybersecurity&city=Rawalpindi&paid=paid&sort=recent&page=1",
+            "description": "Public. 200: Filtered page of items. Common errors: 400.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read internship",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/internships/{{internshipSlug}}",
+            "description": "Public, published only. 200: Listing with company and skills. Common errors: 400, 404.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Internship management",
+      "item": [
+        {
+          "name": "Create internship",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/internships",
+            "description": "Admin or assigned employer. 201: New listing; use id as listingId. Common errors: 400, 401, 403, 404, 409.",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"companyId\":\"{{companyId}}\",\"title\":\"Community Web Intern\",\"field\":\"Software Development\",\"location\":\"Islamabad\",\"workMode\":\"Hybrid\",\"duration\":\"10 weeks\",\"stipend\":30000,\"deadline\":\"{{futureDate}}\",\"description\":\"Help maintain an education dashboard and test its forms with an assigned mentor.\",\"responsibilities\":[\"Improve accessible forms\"],\"requirements\":[\"Currently enrolled at a university\"],\"skills\":[\"React\",\"Git\"],\"publicationStatus\":\"DRAFT\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Edit internship",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/internships/{{listingId}}",
+            "description": "Admin or owning employer. 200: Updated listing. Common errors: 400, 401, 403, 404, 409.",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Community Frontend Intern\",\"stipend\":32000}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Submit for moderation",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/internships/{{listingId}}",
+            "description": "Admin or owning employer. 200: Listing pending review. Common errors: 403, 404, 409.",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"publicationStatus\":\"PENDING\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Approve publication",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/internships/{{listingId}}",
+            "description": "Admin. 200: Published listing. Common errors: 403, 404, 409.",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"publicationStatus\":\"PUBLISHED\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Close listing",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/internships/{{listingId}}",
+            "description": "Admin or owning employer. 200: Closed listing. Common errors: 403, 404, 409.",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"publicationStatus\":\"CLOSED\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete internship",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/internships/{{listingId}}",
+            "description": "Admin or owning employer; eligible listings only. 200: Deleted listing id. Common errors: 400, 401, 403, 404, 409.",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Companies",
+      "item": [
+        {
+          "name": "List companies",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/companies",
+            "description": "Public. 200: Company summaries and open counts. Common errors: 500.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read company",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/companies/{{companySlug}}",
+            "description": "Public. 200: Company with open listings. Common errors: 400, 404.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create company",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/companies",
+            "description": "Admin. 201: New company. Common errors: 400, 401, 403, 409.",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Community Web Studio\",\"industry\":\"Education Software\",\"location\":\"Islamabad\",\"description\":\"A studio working on software for local education programmes.\",\"culture\":\"Interns work with a mentor and get feedback in team reviews.\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Edit company",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/companies/{{companyId}}",
+            "description": "Admin or assigned employer. 200: Updated company. Common errors: 400, 401, 403, 404.",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"industry\":\"Education Software\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Applications",
+      "item": [
+        {
+          "name": "List applications",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/applications",
+            "description": "Signed in, scoped by role. 200: Applications in scope. Common errors: 401, 403.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Submit application",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/applications",
+            "description": "Student with a complete profile. 201: New application; use id as applicationId. Common errors: 400, 401, 403, 409.",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"internshipId\":\"{{openInternshipId}}\",\"confirmed\":true,\"motivation\":\"I would like to build on my coursework and help create an accessible web experience with a mentor.\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Duplicate submission",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/applications",
+            "description": "Same student and internship as the previous submission. 409: You already applied for this internship.. Common errors: 409.",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"internshipId\":\"{{openInternshipId}}\",\"confirmed\":true,\"motivation\":\"I would like to build on my coursework and help create an accessible web experience with a mentor.\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read application",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/applications/{{applicationId}}",
+            "description": "Owning student, owning employer or admin. 200: Application with timestamped history. Common errors: 400, 401, 404.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Review application",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/applications/{{applicationId}}",
+            "description": "Owning employer or admin. 200: Updated status and history. Common errors: 400, 401, 403, 404, 409.",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"UNDER_REVIEW\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Withdraw application",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/applications/{{applicationId}}",
+            "description": "Owning student. 200: Updated status and history. Common errors: 400, 401, 404, 409.",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"WITHDRAWN\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cross-student application",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/applications/{{otherApplicationId}}",
+            "description": "Student A reading a Student B fixture. 404: Application not found.. Common errors: 404.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bookmarks, profile and access tests",
+      "item": [
+        {
+          "name": "List bookmarks",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/saved",
+            "description": "Student. 200: Own bookmarks. Common errors: 401, 403.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Save internship",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/saved",
+            "description": "Student. 201: Bookmark; use id as savedId. Common errors: 400, 401, 403, 404, 409.",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"internshipId\":\"{{openInternshipId}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Remove bookmark",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/saved/{{savedId}}",
+            "description": "Owning student. 200: Deleted bookmark id. Common errors: 400, 401, 403, 404.",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read my profile",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/profile",
+            "description": "Signed in. 200: Safe profile fields. Common errors: 401.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Edit my profile",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/profile",
+            "description": "Signed in, student fields for USER. 200: Updated safe profile. Common errors: 400, 401, 403.",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Synthetic Student\",\"university\":\"Demo University\",\"degree\":\"BS Computer Science\",\"semester\":5}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List users",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/users",
+            "description": "Admin. 200: Safe user summaries. Common errors: 401, 403.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "No session",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/profile",
+            "description": "Disable cookies for this request. 401: Sign in to continue.. Common errors: 401.",
+            "header": []
+          },
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Forbidden admin read",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/users",
+            "description": "Student. 403: You do not have permission for this operation.. Common errors: 403.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
