@@ -8,7 +8,11 @@
     "start": "next start",
     "lint": "eslint",
     "postinstall": "prisma generate",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "db:migrate": "node --env-file-if-exists=.env scripts/db-migrate.mjs",
+    "db:verify": "node --env-file-if-exists=.env scripts/db-verify.mjs",
+    "db:seed": "prisma db seed",
+    "db:studio": "prisma studio --hostname 127.0.0.1"
   },
   "dependencies": {
     "@auth/prisma-adapter": "2.11.3",

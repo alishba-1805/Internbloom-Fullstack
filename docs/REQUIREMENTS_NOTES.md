@@ -3,7 +3,7 @@
 | Issue | Decision | Instructor confirmation |
 |---|---|---|
 | Page 2 names PostgreSQL in the Assignment 3 transition bullet | Use MongoDB because the stack paragraph and database checklist explicitly require MongoDB. | Provisional interpretation |
-| Pages 2 and 4 require Prisma Migrate and `migrate dev` | Keep a numbered, reproducible schema baseline and verify collections and indexes with `prisma db push` on an isolated replica set. See [schema evolution](../prisma/migrations/README.md). | Required |
+| Pages 2 and 4 require Prisma Migrate and `migrate dev` | Keep a numbered, reproducible schema baseline and run `npm run db:migrate` (drift check, `prisma db push`, generate, index verification) on an isolated replica set. See [schema evolution](../prisma/migrations/README.md). | Optional courtesy notice |
 | Page 4 asks for Prisma Studio in the demo | The Studio bundled with Prisma CLI 6.19.3 was tested with the local MongoDB replica set. It read the model list, synthetic user rows with bcrypt hashes, and InternshipSkill references. Use this exact version for the video. Compass or Atlas Data Explorer is a contingency if the grading environment differs. | No substitution needed for the tested local setup |
 | Page 2 asks for three Server Components marked `'use server'` | Keep reads in Server Components. Bind actual Server Actions to forms for creation, updates, deletion, and withdrawal. | Implementation interpretation |
 | Page 2 ends the form-feedback requirement mid-sentence | Use labeled controls, browser and server validation, inline feedback, pending indicators, and accessible confirmation dialogs. | Implementation interpretation |

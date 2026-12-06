@@ -54,14 +54,12 @@ Use **Node.js 24**, **npm**, and a MongoDB replica set. Tailwind handles styling
 4. Check that your database target is the local demo database, then run:
 
 ```sh
-npx prisma validate
-npx prisma generate
-npx prisma db push
+npm run db:migrate   # MongoDB equivalent of "prisma migrate dev"
 npx prisma db seed
 npm run dev
 ```
 
-Prisma 6.19.3 uses `db push` for MongoDB collection and index changes. The versioned baseline and an isolated replica-set verifier live under [prisma/migrations](prisma/migrations/README.md). The academic substitution for `migrate dev` remains subject to instructor confirmation. Use `npx prisma studio --hostname 127.0.0.1` for the synthetic records and bcrypt-hash demo.
+**`prisma migrate dev` and MongoDB.** Prisma Migrate does not support MongoDB in Prisma 6.19.3 ([Prisma docs](https://www.prisma.io/docs/orm/overview/databases/mongodb), [Migrate limitations](https://www.prisma.io/docs/orm/v6/prisma-migrate/understanding-prisma-migrate/limitations-and-known-issues)), so the command cannot run here. Prisma's supported MongoDB workflow is [`prisma db push`](https://www.prisma.io/docs/orm/prisma-migrate/workflows/prototyping-your-schema). `npm run db:migrate` wraps it with a committed, numbered schema baseline in [prisma/migrations](prisma/migrations/README.md): it detects drift from the active schema, runs `db push` (never accepting data loss or resets), generates Prisma Client, records a ledger entry, verifies collections and indexes, and refuses non-local databases. It is safe to repeat. `npm run db:verify` re-checks collections and indexes read-only, and `npm run db:studio` opens Prisma Studio for the synthetic records and bcrypt-hash demo.
 
 ### Environment and local accounts
 
