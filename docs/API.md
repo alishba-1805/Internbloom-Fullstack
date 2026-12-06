@@ -18,7 +18,7 @@ Success returns `{ "data": ... }`. Errors return `{ "error": "A readable message
 
 | Method | Path | Access | Example body fields | Expected success | Common errors |
 |---|---|---|---|---|---|
-| POST | `/api/register` | Public | name, email, password, confirmPassword | 201 Safe USER profile | 400, 403, 409 |
+| POST | `/api/register` | Public | `accountType` (`student` default, or `employer`), name, email, password, confirmPassword; employers also companyName, industry, location, description, culture | 201 Safe USER or EMPLOYER profile. Employer registration creates the user and a new company atomically. `role`, `companyId`, `userId`, `id` or any other `accountType` is rejected | 400, 403, 409 (duplicate email or company name) |
 | GET | `/api/internships` | Public | — | 200 items, total, page, pages | 400 |
 | GET | `/api/internships/[id]` | Public, published only | — | 200 Listing with company and skills | 400, 404 |
 | POST | `/api/internships` | Admin or assigned employer | companyId, title, field, location, workMode, duration, stipend, deadline, description, responsibilities, requirements, skills, publicationStatus | 201 New listing; use id as listingId | 400, 401, 403, 404, 409 |

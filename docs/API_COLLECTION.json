@@ -61,6 +61,11 @@
       "type": "string"
     },
     {
+      "key": "newEmployerEmail",
+      "value": "",
+      "type": "string"
+    },
+    {
       "key": "studentPassword",
       "value": "",
       "type": "string"
@@ -107,6 +112,34 @@
               }
             }
           ]
+        },
+        {
+          "name": "Register employer (creates company)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/register",
+            "description": "Public. 201: Safe EMPLOYER profile and a new company created atomically. Role and companyId are never accepted. Common errors: 400, 409.",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"accountType\": \"employer\", \"name\": \"Synthetic Employer\", \"email\": \"{{newEmployerEmail}}\", \"password\": \"{{studentPassword}}\", \"confirmPassword\": \"{{studentPassword}}\", \"companyName\": \"Synthetic Studio\", \"industry\": \"Education Software\", \"location\": \"Islamabad\", \"description\": \"Builds synthetic education tools for demonstration.\", \"culture\": \"Interns shadow a mentor and demo weekly.\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": []
         },
         {
           "name": "List internships",

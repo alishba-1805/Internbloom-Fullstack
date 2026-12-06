@@ -27,6 +27,7 @@ The handler verifies the current database role and validates the origin and JSON
 | Why a shared Prisma Client? | It reuses the database client instead of creating one for every page or request. |
 | How do password hashes work? | bcrypt creates a salted, costly hash. Sign-in compares the submitted password to that hash. Encryption would allow decryption with a key. |
 | What is inside the JWT session? | The Auth.js cookie represents the user ID and role claim. The session response exposes the same selected identity fields and expiry. |
+| How can a new employer register safely? | `/register` asks for a student or employer account. The server reads an explicit `accountType`, never a role. `registerEmployer` in [lib/accounts.ts](../lib/accounts.ts) validates the account and company fields, then creates the company and the EMPLOYER user in one transaction linked only to that new company. Role, company ID or admin account types are rejected, duplicate company names return 409, and a failure leaves no partial records. |
 | What is the difference between authentication and authorisation? | Authentication establishes identity. Authorisation applies roles and ownership to that identity. |
 | Why check access after Proxy? | A server action or API can be called directly. The verified session identifies the account and the database gives us its current role and assignment. |
 | Why `db push`? | The selected Prisma MongoDB connector syncs collections and indexes through `db push`. The repository records schema evolution in Git. |

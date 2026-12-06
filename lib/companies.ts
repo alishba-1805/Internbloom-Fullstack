@@ -27,7 +27,7 @@ export async function publicCompany(id: string) {
   return company;
 }
 
-function companyData(input: Input) {
+export function companyData(input: Input) {
   return {
     name: text(input.name, "Company name", 2, 100),
     industry: text(input.industry, "Industry", 2, 100),
@@ -37,13 +37,17 @@ function companyData(input: Input) {
   };
 }
 
+export function companySlug(name: string) {
+  const normalized = slugify(name);
+  const slug = /^[a-f0-9]{24}$/.test(normalized) ? `company-${normalized}` : normalized;
+  if (!slug) throw new AppError(400, "Include letters or numbers in the company name.");
+  return slug;
+}
+
 export async function createCompany(actor: Actor, input: Input) {
   if (actor.role !== "ADMIN") throw new AppError(403, "Only administrators can create companies.");
   const data = companyData(input);
-  const normalized = slugify(data.name);
-  const slug = /^[a-f0-9]{24}$/.test(normalized) ? `company-${normalized}` : normalized;
-  if (!slug) throw new AppError(400, "Include letters or numbers in the company name.");
-  return prisma.company.create({ data: { ...data, slug }, select: companyFields });
+  return prisma.company.create({ data: { ...data, slug: companySlug(data.name) }, select: companyFields });
 }
 
 async function companyToEdit(actor: Actor, id: string) {

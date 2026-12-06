@@ -2,14 +2,15 @@ import Image from "next/image";
 import CareerCube from "@/components/CareerCube";
 import type { ReactNode } from "react";
 
-export default function AuthLayout({ title, description, mode, children }: {
+export default function AuthLayout({ title, description, mode, wide = false, children }: {
   title: string;
   description: string;
   mode: "register" | "login";
+  wide?: boolean;
   children: ReactNode;
 }) {
   return (
-    <div className="container-page auth-page" data-mode={mode}>
+    <div className="container-page auth-page" data-mode={mode} data-wide={wide || undefined}>
       <section className="onboarding" aria-labelledby="auth-title">
         <div className="geometry-layer"><CareerCube ambient /></div>
         <figure className="onboarding-art">

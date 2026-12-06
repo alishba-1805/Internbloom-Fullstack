@@ -1,0 +1,110 @@
+/* Final proportion, gradient and motion refinements.
+   Page-specific widths are opt-in classes; nothing here targets the internship catalogue. */
+@layer components {
+  .page-medium { --page-width: 72rem; }
+  .page-reading { --page-width: 64rem; }
+  .page-stage { position: relative; isolation: isolate; overflow-x: clip; }
+  .page-stage .ambient-cube { --cube-edge: clamp(5rem, 14vw, 13rem); top: 12%; right: 5%; opacity: .1; }
+  .page-band-refined .container-page, .page-band-refined.container-page { padding-block: clamp(1.4rem, 3vw, 2.4rem); }
+  .page-band-refined h1 { font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.65rem); line-height: 1.1; letter-spacing: -.04em; }
+  .page-band-refined p { max-width: 58ch; font-size: 1rem; }
+
+  /* Gradient-bordered cards: a masked pseudo-element fades in, so layout never shifts. */
+  .company-card, .about-page .about-columns .card { position: relative; }
+  .company-card::before, .about-page .about-columns .card::before {
+    content: ""; position: absolute; inset: 0; padding: 1px; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(135deg, #ff8acb, #9b6bff 60%, #ff8acb);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    opacity: 0; transition: opacity 240ms ease;
+  }
+  .company-card:hover::before, .company-card:focus-within::before,
+  .about-page .about-columns .card:hover::before { opacity: 1; }
+
+  .company-directory { display: grid; gap: clamp(.9rem, 1.6vw, 1.35rem); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+  .company-directory .company-card {
+    padding: 1.25rem; border: 1px solid var(--color-line); border-radius: 1rem; background: #18121f;
+    box-shadow: 0 10px 28px rgb(3 2 10 / 22%), inset 0 1px rgb(255 255 255 / 4%);
+    transition: transform 220ms ease, box-shadow 220ms ease;
+  }
+  .company-directory .company-card:hover { box-shadow: 0 16px 36px rgb(3 2 10 / 40%), 0 0 24px rgb(155 107 255 / 14%); }
+  .company-directory .company-card > p { max-width: none; }
+  .company-card h3 a { background: linear-gradient(90deg, #ff8acb, #b793ff) no-repeat 0 100% / 0 1px; text-decoration: none; transition: background-size 260ms ease; }
+  .company-card:hover h3 a, .company-card h3 a:focus-visible { background-size: 100% 1px; }
+
+  .about-page .about-section { padding-block-start: clamp(2rem, 4vw, 3.25rem); }
+  .about-page > section:last-of-type { padding-block-end: clamp(2.5rem, 5vw, 4rem); }
+  .about-page .about-section > div:first-child { align-items: center; justify-content: center; text-align: center; margin-bottom: 1.25rem; }
+  .about-page .about-section h2 { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.85rem); }
+  .about-lede { max-width: 56ch; margin-inline: auto; text-align: center; font-size: 1.1rem; line-height: 1.75; }
+  .about-page .about-columns .card {
+    padding: 1.25rem; border: 1px solid var(--color-line); border-radius: 1rem; background: #18121f;
+    box-shadow: 0 10px 28px rgb(3 2 10 / 22%), inset 0 1px rgb(255 255 255 / 4%);
+    transition: box-shadow 220ms ease;
+  }
+  .about-page .about-columns .card:hover { border-color: transparent; box-shadow: 0 14px 32px rgb(3 2 10 / 40%), 0 0 22px rgb(155 107 255 / 14%); }
+  .about-page .about-section > ul.card { padding: 1.25rem 1.5rem; }
+
+  /* Shared interactive polish: a magenta-to-violet sweep that leaves the resting colour untouched. */
+  :is(.page-stage, .onboarding, .site-header, .workspace, .career-closing) .btn-primary {
+    background-image: linear-gradient(110deg, #f48ac8 0 50%, #c79bff 75%, #f48ac8 100%);
+    background-size: 200% 100%; background-position: 0 0;
+    transition: background-position 520ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 220ms ease, transform 180ms ease;
+  }
+  :is(.page-stage, .onboarding, .site-header, .workspace, .career-closing) .btn-primary:hover:not(:disabled) { background-position: 100% 0; }
+  :is(.page-stage, .onboarding, .site-header, .workspace) .btn-primary:focus-visible { box-shadow: 0 0 0 3px rgb(199 155 255 / 45%); }
+  .site-nav-link { transition: color 180ms ease; }
+  .site-nav-link:hover { color: #ffc4e6; }
+  .site-nav-link::after { background: linear-gradient(90deg, #f48ac8, #b793ff); }
+
+  /* Authentication proportions */
+  .auth-page { padding-top: clamp(1rem, 2.2vw, 2rem); padding-bottom: clamp(1rem, 2.2vw, 2rem); }
+  .onboarding { max-width: 66rem; }
+  .auth-page[data-wide] .onboarding { grid-template-columns: minmax(0, .55fr) minmax(0, 1fr); max-width: 72rem; }
+  .onboarding-art { min-height: 30rem; }
+  .onboarding-art figcaption strong { font-size: clamp(1.4rem, 2.3vw, 2.1rem); }
+  .onboarding-form { padding: clamp(1rem, 2vw, 1.75rem); }
+  .onboarding-form h1 { font-size: clamp(1.45rem, 1.15rem + .8vw, 1.85rem); letter-spacing: -.045em; }
+  .onboarding-description { margin: .4rem 0 .8rem; font-size: .95rem; line-height: 1.5; }
+  .onboarding-form .input { min-height: 2.6rem; padding-block: .4rem; }
+  .auth-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem .85rem; }
+  .auth-grid > .auth-wide, .auth-grid > .auth-legend { grid-column: 1 / -1; }
+  .auth-grid > :not(:last-child) { margin-block-end: 0; }
+  .auth-grid textarea.input { height: 5rem; min-height: 5rem; resize: vertical; }
+  .auth-legend { padding: 0; font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--color-leaf); }
+  .account-choices { display: grid; gap: .7rem; margin-block: .6rem .9rem; }
+  .account-choice {
+    position: relative; display: grid; gap: .2rem; padding: 1rem 1.1rem; border: 1px solid #65405d; border-radius: .75rem;
+    background: #130e1a; transition: border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+  }
+  .account-choice strong { font-size: 1.1rem; letter-spacing: -.02em; }
+  .account-choice span { color: var(--color-muted); font-size: .9rem; line-height: 1.45; }
+  .account-choice:hover, .account-choice:focus-visible {
+    border-color: #c58cff; background: linear-gradient(135deg, #2b1536, #1a1022); box-shadow: 0 0 22px rgb(199 140 255 / 18%);
+  }
+  .auth-note { margin-top: .7rem; font-size: .85rem; line-height: 1.5; color: var(--color-muted); }
+  .auth-note a { color: var(--color-leaf); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .company-directory .company-card:hover, .company-directory .company-card:focus-within { transform: translateY(-3px); }
+    .account-choice:hover, .account-choice:focus-visible { transform: translateY(-2px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .company-card::before, .company-card h3 a, .btn-primary, .account-choice { transition: none !important; }
+  }
+  @media (max-width: 47.99rem) {
+    .auth-grid { grid-template-columns: minmax(0, 1fr); }
+    .auth-page[data-wide] .onboarding { grid-template-columns: minmax(0, 1fr); }
+    .onboarding-art { min-height: 6.75rem; }
+    .page-stage .ambient-cube { opacity: .07; }
+  }
+}
+
+/* Unlayered so these win over Tailwind utilities on the same elements. */
+.page-band-refined h1 { font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.65rem); line-height: 1.1; letter-spacing: -.04em; }
+.about-page .about-section > div:first-child { align-items: center; justify-content: center; text-align: center; margin-bottom: 1.25rem; }
+.about-page .about-section h2 { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.85rem); }
+.about-page .about-section > ul.card { padding: 1.25rem 1.5rem; }
+.about-page .page-band-refined { text-align: center; }
+.about-page .page-band-refined p { margin-inline: auto; }
+.workspace.container-page { --page-width: 84rem; }

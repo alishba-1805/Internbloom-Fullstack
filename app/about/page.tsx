@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import CareerCube from "@/components/CareerCube";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import SectionHeading from "@/components/SectionHeading";
@@ -44,24 +45,26 @@ const team = [
 
 export default function AboutPage() {
   return (
-    <>
+    <div className="page-stage about-page">
+      <div className="geometry-layer"><CareerCube ambient /></div>
       <PageHeader
+        width="reading"
         title="About InternBloom"
         description="InternBloom is a student-built demonstration of a simple, calm place to discover internships in Pakistan."
       />
 
-      <section className="container-page pt-10">
+      <section className="container-page page-reading about-section">
         <SectionHeading title="Our purpose" />
-        <p className="max-w-3xl leading-8">
+        <p className="about-lede">
           A first internship can shape what a student does next, but finding one
           often feels confusing. We built InternBloom to show how a focused
           portal can make that first step easier to understand.
         </p>
       </section>
 
-      <section className="container-page pt-14">
+      <section className="container-page page-reading about-section">
         <SectionHeading title="Common problems and how we help" />
-        <ul className="about-columns grid gap-5 md:grid-cols-3">
+        <ul className="about-columns grid gap-4 md:grid-cols-3">
           {problems.map((item) => (
             <li key={item.title} className="card">
               <h3 className="text-lg font-semibold text-forest">
@@ -76,7 +79,7 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      <section className="container-page pt-14">
+      <section className="container-page page-reading about-section">
         <SectionHeading title="Platform features" />
         <ul className="card grid list-inside list-disc gap-3 sm:grid-cols-2">
           {features.map((feature) => (
@@ -85,9 +88,9 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      <section className="container-page pt-14">
+      <section className="container-page page-reading about-section">
         <SectionHeading title="Our team" />
-        <ul className="about-columns grid gap-5 md:grid-cols-3">
+        <ul className="about-columns grid gap-4 md:grid-cols-3">
           {team.map((member) => (
             <li key={member.name} className="card">
               <h3 className="font-display text-xl text-forest">
@@ -99,7 +102,7 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      <section className="container-page pt-14 text-center">
+      <section className="container-page page-reading about-section text-center">
         <h2 className="font-display text-3xl text-forest">
           See what is available
         </h2>
@@ -110,6 +113,6 @@ export default function AboutPage() {
           Explore internships
         </Link>
       </section>
-    </>
+    </div>
   );
 }

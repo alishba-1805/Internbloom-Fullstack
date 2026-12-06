@@ -29,7 +29,7 @@ InternBloom gives students a place to discover internships, save openings, and f
 | Workspace | What you can do |
 |---|---|
 | **Student** | Build a profile, review CV suggestions, search and bookmark internships, apply, follow application status, and withdraw eligible applications. |
-| **Employer** | Maintain the assigned company profile and logo, manage its listings, submit drafts for moderation, and review its applicants. |
+| **Employer** | Register a company from the public sign-up page (or be assigned one by an administrator), maintain its profile and logo, manage its listings, submit drafts for moderation, and review its applicants. |
 | **Administrator** | Oversee internships, companies, students and applications. Assign employers and publish moderated listings. |
 
 **CV-assisted profile.** Students can preview suggestions from a text-based PDF or DOCX up to 2 MB. Explicitly labelled name, university, degree and semester are copied into the editable form only when selected. The profile changes on **Save profile**. The raw file is not stored or sent to an external AI service. Applications use the saved profile and keep a submission-time snapshot.
@@ -83,12 +83,21 @@ Keep actual environment files and hosted demo passwords private. Check a release
 
 ## Routes, API and safeguards
 
+### Account registration
+
+Public sign-up creates only two kinds of account, each through a validated server-side workflow in [lib/accounts.ts](lib/accounts.ts):
+
+- **Student** (`accountType: "student"`, the default): name, email and password. Google sign-in remains available and is student-only.
+- **Employer** (`accountType: "employer"`): name, email and password plus the company's name, industry, city, description and working environment. The user and a brand-new company are created in one Prisma transaction, so a failure leaves neither behind. The employer is linked only to that company and signs in with email and password. Listings still go through administrator moderation.
+
+The request body can never choose a role or a company. Requests that include `role`, `companyId`, `userId` or `id`, or an unknown `accountType` (including `admin`), are rejected with 400. A company name that already exists is rejected with 409, so a new employer cannot claim an existing company. Administrators are created only by the seed script, and the admin Users page can still assign employers to companies.
+
 | Access | Main routes |
 |---|---|
 | Public | `/`, `/internships`, internship details, `/companies`, company profiles, `/about`, `/contact`, and policy pages. |
-| Guests | `/login` and `/register`. Signed-in users go to their workspace. |
+| Guests | `/login` and `/register`. Registration starts with an account choice, **I'm a student** (`/register?type=student`) or **I'm an employer** (`/register?type=employer`). Signed-in users go to their workspace. |
 | Student | `/dashboard`, `/dashboard/profile`, `/dashboard/saved`, own application history, and `/apply`. |
-| Employer | `/employer`, with company, listings and applicant management scoped to the assigned company. |
+| Employer | `/employer`, with company, listings and applicant management scoped to the employer's own company. |
 | Admin | `/admin`, with cross-company management and moderation. |
 
 Public JSON reads cover the catalogue and companies. Registration always creates a student. Protected mutation endpoints scope internships to administrators or the assigned employer, and application and bookmark access to the current user or permitted staff. CV preview is a same-origin student request. [Endpoint permissions and examples](docs/API.md) · [Postman collection](docs/API_COLLECTION.json)

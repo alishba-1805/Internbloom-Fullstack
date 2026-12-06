@@ -20,6 +20,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   return (
     <AuthLayout mode="login" title="Welcome back." description="Sign in to see your saved internships and application progress.">
       {params.registered === "1" && <p className="form-success my-3" role="status">Account created. Sign in to continue.</p>}
+      {params.registered === "employer" && <p className="form-success my-3" role="status">Employer account and company created. Sign in to open your workspace.</p>}
       {params.error && <p className="form-error my-3" role="alert">
         {params.error === "OAuthAccountNotLinked" ? "This email already has an account. Sign in using its original method." : "Sign-in could not be completed. Please try again."}
       </p>}
@@ -31,6 +32,8 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       <GoogleButton callback={callback} />
       <p className="auth-switch text-sm text-muted">New to InternBloom?{" "}
         <Link className="font-semibold text-leaf underline" href={callback ? `/register?callbackUrl=${encodeURIComponent(callback)}` : "/register"}>Create an account</Link>
+        {" "}or{" "}
+        <Link className="font-semibold text-leaf underline" href="/register?type=employer&callbackUrl=%2Femployer">register as an employer</Link>.
       </p>
     </AuthLayout>
   );

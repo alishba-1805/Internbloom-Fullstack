@@ -19,15 +19,16 @@ Local verification used Windows 11, Node.js 24.11.0, npm 11.6.1, MongoDB 9.0 on 
 
 ## Tests
 
-The executable suite is [tests/internbloom.spec.ts](../tests/internbloom.spec.ts). All seven browser and API tests passed.
+The executable suite is [tests/internbloom.spec.ts](../tests/internbloom.spec.ts). All eight browser and API tests passed, plus the CV import test. Re-run against a production build on 2026-12-06 for the employer onboarding update.
 
 1. Public pages, published visibility, slug details, filters and pagination.
 2. Registration validation, duplicate email, bcrypt storage, session contents, safe profile updates, signed-out 401, role-based 403 and cross-student 404 without a data change.
-3. Internship CRUD, company management, moderation and cross-employer reads and writes.
-4. Bookmark uniqueness, parallel application requests, prohibited transitions, fresh sign-in persistence, withdrawal, and denial for expired or closed listings.
-5. Public and student pages, mobile keyboard navigation, registration, login and logout feedback, safe callbacks and profile saving.
-6. Create, update and delete internship forms, including cancellation and confirmation.
-7. Browser bookmark and application submission, employer review, refreshed student status and confirmed withdrawal.
+3. Employer self-registration: tampered `role`, `companyId` and `accountType: admin` rejected with no record created; invalid inputs rejected; duplicate email and duplicate company name return 409 with no orphan user or company; the employer's user and company are linked, the bcrypt hash is stored, the employer cannot reach admin routes, change role or company, edit another company, publish, or touch another company's listings and applicants; a browser run chooses the employer type, registers, signs in and lands on `/employer`. The test deletes only its own synthetic records.
+4. Internship CRUD, company management, moderation and cross-employer reads and writes.
+5. Bookmark uniqueness, parallel application requests, prohibited transitions, fresh sign-in persistence, withdrawal, and denial for expired or closed listings.
+6. Public and student pages, mobile keyboard navigation, registration, login and logout feedback, safe callbacks and profile saving.
+7. Create, update and delete internship forms, including cancellation and confirmation.
+8. Browser bookmark and application submission, employer review, refreshed student status and confirmed withdrawal.
 
 To repeat the tests, configure the local replica set and use `mongodb://127.0.0.1:27841/internbloom_test?replicaSet=internbloom-local` as the server’s `DATABASE_URL`. Verify that database is isolated before running `npx prisma db push` and `npx prisma db seed`. Start the app at the origin set by `AUTH_URL`, install Playwright Chromium with `npx playwright install chromium`, or set `PLAYWRIGHT_CHANNEL=chrome` to use installed Chrome, then run `npx playwright test`. A custom demo password must also be set in the Playwright process as `DEMO_ACCOUNT_PASSWORD`. Test records are synthetic and kept only in the isolated database.
 
@@ -118,3 +119,7 @@ The recorded submission video is pending.
 The final layout passed 65 rendered checks across public pages, authentication and the three workspaces at 375, 768, 1024, 1366, 1440 and 1920 px. The catalogue used two columns from 768 through 1440 px and three at 1920 px. Search, sorting, filter resets, mobile navigation, reduced motion and hover without layout shift were checked.
 
 Three focused Playwright tests passed against the isolated local database. They covered public routes and search contracts, Credentials login and repeat logout, protected redirects, and CV preview, persistence and role isolation. A repeat-logout failure exposed session cookies being reissued by the proxy. Page-level proxy checks now read the session without refreshing its cookie, and the test confirms that the profile API returns 401 after logout. Lint, TypeScript, the production build and Git whitespace checks passed.
+
+## UX proportions evidence
+
+Representative before and after screenshots (Companies, About, sign-in, registration chooser and employer form at 1366 px, plus mobile) are in [docs/media/ux](media/ux). The internship discovery page was compared against a build of the previous commit at 375, 768, 1366 and 1920 px: the page body is pixel-identical, and the only differing pixels (59) are in the shared header's Create account button. No page scrolls horizontally at any tested width.

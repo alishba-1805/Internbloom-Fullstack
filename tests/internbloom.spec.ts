@@ -98,7 +98,12 @@ test("registration validation, hash storage and session permissions", async () =
     expect(protectedPage.headers().location).toContain("callbackUrl=%2Fdashboard%2Fsaved");
     expect((await visitor.post("/api/register", { data: {} })).status()).toBe(400);
     const email = `qa-${Date.now()}@internbloom.example`;
-    const payload = { name: "Synthetic QA Student", email, password, confirmPassword: password, role: "ADMIN" };
+    const payload = { name: "Synthetic QA Student", email, password, confirmPassword: password };
+    for (const tamper of [{ role: "ADMIN" }, { role: "EMPLOYER" }, { companyId: ids.companyId }]) {
+      expect((await visitor.post("/api/register", { data: { ...payload, ...tamper } })).status()).toBe(400);
+    }
+    expect((await visitor.post("/api/register", { data: { ...payload, accountType: "admin" } })).status()).toBe(400);
+    expect(await client.db().collection("User").countDocuments({ email })).toBe(0);
     expect((await visitor.post("/api/register", { data: { ...payload, email: "invalid-email" } })).status()).toBe(400);
     expect((await visitor.post("/api/register", { data: { ...payload, password: "weak", confirmPassword: "weak" } })).status()).toBe(400);
     expect((await visitor.post("/api/register", { data: { ...payload, confirmPassword: "mismatched-password" } })).status()).toBe(400);
@@ -134,6 +139,114 @@ test("registration validation, hash storage and session permissions", async () =
   } finally {
     await visitor.dispose();
     await client.close();
+  }
+});
+
+test("employer self-registration creates an owned company and enforces ownership", async ({ page }) => {
+  const stamp = Date.now();
+  const email = `employer-qa-${stamp}@internbloom.example`;
+  const company = `QA Onboarding Studio ${stamp}`;
+  const body = {
+    accountType: "employer", name: "Synthetic Employer", email, password, confirmPassword: password,
+    companyName: company, industry: "Education Software", location: "Islamabad",
+    description: "Builds synthetic education tools for testing employer onboarding.",
+    culture: "Interns shadow mentors and demo their work every week.",
+  };
+  const visitor = await playwrightRequest.newContext({ baseURL, extraHTTPHeaders: { Origin: origin } });
+  const client = new MongoClient(dbUrl);
+  const db = client.db();
+  const created = { users: [] as string[], companies: [] as string[] };
+  try {
+    for (const bad of [{ accountType: "admin" }, { role: "ADMIN" }, { role: "EMPLOYER", accountType: "student" }, { companyId: ids.companyId },
+      { email: "invalid" }, { password: "short", confirmPassword: "short" }, { confirmPassword: "different-password" },
+      { description: "Too short" }, { location: "Atlantis" }, { companyName: "" }]) {
+      expect((await visitor.post("/api/register", { data: { ...body, ...bad } })).status(), JSON.stringify(Object.keys(bad))).toBe(400);
+    }
+    expect(await db.collection("User").countDocuments({ email })).toBe(0);
+    expect(await db.collection("Company").countDocuments({ name: company })).toBe(0);
+
+    const registered = await visitor.post("/api/register", { data: body });
+    expect(registered.status()).toBe(201);
+    const account = (await registered.json()).data;
+    expect(account.role).toBe("EMPLOYER");
+    expect(await registered.text()).not.toContain("passwordHash");
+    const user = await db.collection("User").findOne({ email });
+    const owned = await db.collection("Company").findOne({ name: company });
+    created.users.push(String(user?._id)); created.companies.push(String(owned?._id));
+    expect(String(user?.companyId)).toBe(String(owned?._id));
+    expect(user?.passwordHash).toMatch(/^\$2[aby]\$12\$/);
+    expect(await db.collection("User").countDocuments({ companyId: owned?._id })).toBe(1);
+
+    // Duplicates are rejected without leaving a partial account or company behind.
+    expect((await visitor.post("/api/register", { data: body })).status()).toBe(409);
+    const otherEmail = `employer-qa-dup-${stamp}@internbloom.example`;
+    expect((await visitor.post("/api/register", { data: { ...body, email: otherEmail } })).status()).toBe(409);
+    expect(await db.collection("User").countDocuments({ email: otherEmail })).toBe(0);
+    expect((await visitor.post("/api/register", { data: { ...body, email: otherEmail, companyName: "CedarByte Labs" } })).status()).toBe(409);
+    expect(await db.collection("User").countDocuments({ email: otherEmail })).toBe(0);
+    expect(await db.collection("Company").countDocuments({ slug: "cedarbyte-labs" })).toBe(1);
+
+    // Sign in and use the workspace through the API.
+    const { csrfToken } = await (await visitor.get("/api/auth/csrf")).json();
+    const login = await visitor.post("/api/auth/callback/credentials", {
+      form: { csrfToken, email, password, callbackUrl: `${origin}/workspace` }, maxRedirects: 0,
+    });
+    expect(login.status()).toBe(302);
+    expect((await visitor.get("/employer", { maxRedirects: 0 })).status()).toBe(200);
+    expect((await visitor.get("/admin")).url()).toBe(`${origin}/employer`);
+    expect((await visitor.get("/api/admin/users")).status()).toBe(403);
+    expect((await visitor.patch("/api/profile", { data: { name: "Synthetic Employer", role: "ADMIN", companyId: ids.companyId } })).status()).toBe(200);
+    const after = await db.collection("User").findOne({ email });
+    expect([after?.role, String(after?.companyId)]).toEqual(["EMPLOYER", String(owned?._id)]);
+    expect((await visitor.post("/api/companies", { data: body })).status()).toBe(403);
+    expect((await visitor.patch(`/api/companies/${owned?._id}`, { data: { industry: "Education Technology" } })).status()).toBe(200);
+    expect((await visitor.patch("/api/companies/cedarbyte-labs", { data: { industry: "Hijacked" } })).status()).toBe(404);
+    expect((await visitor.post("/api/internships", { data: listing(owned?._id.toString() ?? "", "Employer onboarding listing", "PUBLISHED") })).status()).toBe(403);
+    // A company id in the request body is ignored; the listing always belongs to the employer's company.
+    const draft = await visitor.post("/api/internships", { data: listing(ids.companyId, "Employer onboarding listing") });
+    expect(draft.status()).toBe(201);
+    const row = (await draft.json()).data;
+    expect(row.companyId).toBe(String(owned?._id));
+    expect((await visitor.patch(`/api/internships/${row.id}`, { data: { title: "Edited by owner" } })).status()).toBe(200);
+    expect((await visitor.patch(`/api/internships/${row.id}`, { data: { publicationStatus: "PUBLISHED" } })).status()).toBe(403);
+    expect((await visitor.patch("/api/internships/frontend-web-intern", { data: { title: "Not mine" } })).status()).toBe(404);
+    expect((await visitor.get(`/api/applications/${ids.falconApplication}`)).status()).toBe(404);
+    await db.collection("Internship").deleteMany({ companyId: owned?._id });
+
+    // Browser path: choose the employer type, register and reach the workspace.
+    const browserEmail = `employer-qa-ui-${stamp}@internbloom.example`;
+    await go(page, "/register", "Create your account.");
+    await page.getByRole("link", { name: /I'm an employer/ }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Register your company." })).toBeVisible();
+    await page.getByLabel("Full name").fill("Browser Employer");
+    await page.getByLabel("Email address").fill(browserEmail);
+    await page.getByLabel("Password", { exact: true }).fill(password);
+    await page.getByLabel("Confirm password", { exact: true }).fill(password);
+    await page.getByLabel("Company name").fill(`QA Browser Studio ${stamp}`);
+    await page.getByLabel("Industry").fill("Analytics");
+    await page.getByLabel("City").selectOption("Lahore");
+    await page.getByLabel("Company description").fill("Synthetic analytics team created by the browser test.");
+    await page.getByLabel("Working environment").fill("Collaborative reviews with a dedicated intern mentor.");
+    await page.getByRole("button", { name: "Create employer account" }).click();
+    await expect(page.getByText("Employer account and company created. Sign in to open your workspace.", { exact: true })).toBeVisible();
+    await page.getByLabel("Email address").fill(browserEmail);
+    await page.getByLabel("Password", { exact: true }).fill(password);
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page).toHaveURL(`${origin}/employer`);
+    await go(page, "/employer/company", "Company profile");
+    await expect(page.getByLabel("Company name")).toHaveValue(`QA Browser Studio ${stamp}`);
+    await go(page, "/employer/internships/new", /listing|internship/i);
+    const browserUser = await db.collection("User").findOne({ email: browserEmail });
+    created.users.push(String(browserUser?._id)); created.companies.push(String(browserUser?.companyId));
+    expect(browserUser?.role).toBe("EMPLOYER");
+  } finally {
+    const companyIds = created.companies.filter((id) => /^[a-f\d]{24}$/i.test(id)).map((id) => new ObjectId(id));
+    const userIds = created.users.filter((id) => /^[a-f\d]{24}$/i.test(id)).map((id) => new ObjectId(id));
+    await db.collection("Internship").deleteMany({ companyId: { $in: companyIds } });
+    await db.collection("User").deleteMany({ _id: { $in: userIds } });
+    await db.collection("Company").deleteMany({ _id: { $in: companyIds } });
+    await client.close();
+    await visitor.dispose();
   }
 });
 
@@ -254,7 +367,7 @@ test("public and student pages, responsive navigation, login feedback, and callb
   const views: [string, string | RegExp][] = [
     ["/", /Your first role/], ["/internships", "Find an internship"], ["/internships/frontend-web-intern", "Frontend Web Intern"],
     ["/companies", "Company directory"], ["/companies/cedarbyte-labs", "CedarByte Labs"], ["/about", "About InternBloom"],
-    ["/login", "Welcome back."], ["/register", /Create your student account/],
+    ["/login", "Welcome back."], ["/register?type=student", /Create your student account/], ["/register", "Create your account."], ["/register?type=employer", "Register your company."],
   ];
   for (const width of [375, 768, 1280, 1440]) {
     await page.setViewportSize({ width, height: 930 });
@@ -303,7 +416,7 @@ test("public and student pages, responsive navigation, login feedback, and callb
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(page).toHaveURL(`${origin}/`);
   await expect.poll(async () => (await page.request.get("/api/profile")).status()).toBe(401);
-  await go(page, "/register", /Create your student account/);
+  await go(page, "/register?type=student", /Create your student account/);
   await page.getByLabel("Full name").fill("Browser Registration QA");
   await page.getByLabel("Email address").fill(`browser-${Date.now()}@internbloom.example`);
   await page.getByLabel("Password", { exact: true }).fill(password);

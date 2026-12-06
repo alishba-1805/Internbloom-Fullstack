@@ -25,7 +25,7 @@ export default async function HomePage() {
   const profile = user ? "/dashboard/profile" : "/login?callbackUrl=%2Fdashboard%2Fprofile";
   const applications = user ? "/dashboard/applications" : "/login?callbackUrl=%2Fdashboard%2Fapplications";
   const journey = [
-    { title: "Create your account", copy: "Open a student workspace to keep your shortlist and applications together.", href: user ? dashboardPath(user.role) : "/register", label: user ? "Open your workspace" : "Create a student account" },
+    { title: "Create your account", copy: "Open a student workspace to keep your shortlist and applications together.", href: user ? dashboardPath(user.role) : "/register", label: user ? "Open your workspace" : "Create your account" },
     { title: "Set up your profile or import your CV", copy: "Add your academic details manually or review suggestions from a PDF or DOCX.", href: guestOrStudent ? profile : undefined, label: "Open student profile" },
     { title: "Discover relevant internships", copy: "Search by skill, compare requirements and save roles for later.", href: "/internships", label: "Browse internships" },
     { title: "Submit your application", copy: "Open a listing and add your motivation. Your application uses your saved academic details.", href: "/internships", label: "Find a role to apply to" },
@@ -111,9 +111,10 @@ export default async function HomePage() {
         <div className="container-page">
           <h2>Ready to take<br />the first step?</h2>
           <div>
-            <Link className="btn btn-primary" href={user ? dashboardPath(user.role) : "/register"}>
-              {user ? "Open your workspace" : "Create a student account"} <span aria-hidden="true">↗</span>
+            <Link className="btn btn-primary" href={user ? dashboardPath(user.role) : "/register?type=student"}>
+              {user ? "Open your workspace" : "I'm a student"} <span aria-hidden="true">↗</span>
             </Link>
+            {!user && <Link className="career-text-link" href="/register?type=employer">Register as an employer <span aria-hidden="true">↗</span></Link>}
             {!user && <Link className="career-text-link" href="/login?callbackUrl=%2Femployer">Employer sign in <span aria-hidden="true">↗</span></Link>}
           </div>
         </div>

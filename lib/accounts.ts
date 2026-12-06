@@ -3,10 +3,15 @@ import { Prisma } from "@prisma/client";
 import { hash } from "bcryptjs";
 import { safeUser, type Actor } from "@/lib/auth";
 import { AppError } from "@/lib/errors";
+import { companyData, companySlug } from "@/lib/companies";
 import { prisma } from "@/lib/prisma";
 import { emailAddress, integer, objectId, text, validPassword, type Input } from "@/lib/validation";
 
-export async function registerStudent(input: Input) {
+async function accountDetails(input: Input) {
+  // Privileged fields are never read from a public request; reject attempts outright.
+  if ("role" in input || "companyId" in input || "userId" in input || "id" in input) {
+    throw new AppError(400, "This request contains fields that cannot be set during registration.");
+  }
   const name = text(input.name, "Full name", 2, 100);
   const email = emailAddress(input.email);
   const { password } = input;
@@ -14,16 +19,41 @@ export async function registerStudent(input: Input) {
     throw new AppError(400, "Use a password with at least 12 characters and at most 72 UTF-8 bytes.");
   }
   if (password !== input.confirmPassword) throw new AppError(400, "The passwords do not match.");
-  try {
-    return await prisma.user.create({
-      data: { email, name, passwordHash: await hash(password, 12), role: "USER" }, select: safeUser,
-    });
-  } catch (error) {
-    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
-      throw new AppError(409, "An account already uses this email. Sign in instead.");
-    }
-    throw error;
+  return { name, email, passwordHash: await hash(password, 12) };
+}
+
+function duplicate(error: unknown): never {
+  if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+    const target = JSON.stringify(error.meta?.target ?? "");
+    throw new AppError(409, /slug|name/i.test(target) && !/email/i.test(target)
+      ? "A company with this name already exists. Choose a different company name."
+      : "An account already uses this email. Sign in instead.");
   }
+  throw error;
+}
+
+export async function registerStudent(input: Input) {
+  const account = await accountDetails(input);
+  return prisma.user.create({ data: { ...account, role: "USER" }, select: safeUser }).catch(duplicate);
+}
+
+// Creates the employer and a brand-new company together; either both exist or neither does.
+export async function registerEmployer(input: Input) {
+  const account = await accountDetails(input);
+  const company = companyData({ ...input, name: input.companyName });
+  const slug = companySlug(company.name);
+  return prisma.$transaction(async (tx) => {
+    const created = await tx.company.create({ data: { ...company, slug }, select: { id: true } });
+    return tx.user.create({
+      data: { ...account, role: "EMPLOYER", companyId: created.id }, select: safeUser,
+    });
+  }).catch(duplicate);
+}
+
+export function registerAccount(input: Input) {
+  if (input.accountType === "employer") return registerEmployer(input);
+  if (input.accountType === undefined || input.accountType === "student") return registerStudent(input);
+  throw new AppError(400, "Choose a student or employer account.");
 }
 
 export async function updateProfile(actor: Actor, input: Input) {

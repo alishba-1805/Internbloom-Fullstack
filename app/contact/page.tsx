@@ -4,8 +4,8 @@ export const metadata = { title: "Contact" };
 
 export default function ContactPage() {
   return <>
-    <PageHeader title="Contact" description="Contact the InternBloom student project team." />
-    <div className="container-page container-reading legal-copy">
+    <PageHeader width="reading" title="Contact" description="Contact the InternBloom student project team." />
+    <div className="container-page page-reading legal-copy">
       <address className="space-y-3 not-italic">
         <p>FAST-NUCES, A.K. Brohi Road, H-11/4, Islamabad, Pakistan.</p>
         <p><a className="text-leaf underline" href="tel:+923295033541">03295033541</a></p>

@@ -4,8 +4,8 @@ export const metadata = { title: "Cookie Policy" };
 
 export default function CookiesPage() {
   return <>
-    <PageHeader title="Cookie Policy" description="How InternBloom uses cookies for sign-in and session security." />
-    <div className="container-page container-reading legal-copy">
+    <PageHeader width="reading" title="Cookie Policy" description="How InternBloom uses cookies for sign-in and session security." />
+    <div className="container-page page-reading legal-copy">
       <h2>Sign-in and session cookies</h2>
       <p>Auth.js uses cookies to keep you signed in, protect authentication requests and return you to an allowed page. These cookies are required for protected workspaces. A session has an eight-hour configured lifetime and sign-out clears the active session.</p>
       <h2>Google sign-in</h2>
