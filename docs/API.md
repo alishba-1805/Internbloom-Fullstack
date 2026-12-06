@@ -37,6 +37,9 @@ Success returns `{ "data": ... }`. Errors return `{ "error": "A readable message
 | DELETE | `/api/saved/[id]` | Owning student | — | 200 Deleted bookmark id | 400, 401, 403, 404 |
 | GET | `/api/profile` | Signed in | — | 200 Safe profile fields | 401 |
 | PATCH | `/api/profile` | Signed in, student fields for USER | name, university, degree, semester | 200 Updated safe profile | 400, 401, 403 |
+| POST | `/api/profile/cv` | Student and same origin | Raw PDF or DOCX bytes, up to 2 MB | 200 Optional `name`, `university`, `degree`, `semester` suggestions; no profile write | 400, 401, 403, 413, 415, 422 |
 | GET | `/api/admin/users` | Admin | — | 200 Safe user summaries | 401, 403 |
+
+For CV preview use Postman’s binary body and set the matching `Content-Type` to `application/pdf` or `application/vnd.openxmlformats-officedocument.wordprocessingml.document`. Choose a synthetic local file. The profile is saved separately through the existing profile workflow.
 
 The listing creation body also accepts `publicationStatus`. A listing update can change title, field, location, workMode, duration, stipend, deadline, description, responsibilities, requirements, skills or publicationStatus when the workflow permits it.

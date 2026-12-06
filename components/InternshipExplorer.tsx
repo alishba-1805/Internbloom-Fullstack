@@ -34,6 +34,7 @@ export default function InternshipExplorer({ filters, results, error }: {
         {error && <p role="alert" className="form-error">{error}</p>}
         {results && <>
           <div className="catalog-results-head">
+            {!active.length && <h2 className="text-lg font-bold text-forest">Recently posted</h2>}
             <p className="font-semibold text-forest">{results.total} {results.total === 1 ? "internship" : "internships"} found</p>
             {active.length > 0 && <ul className="catalog-active" aria-label="Active filters">
               {active.map(([key, label, value]) => <li key={key}>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import CareerCube from "@/components/CareerCube";
 import type { ReactNode } from "react";
 
 export default function AuthLayout({ title, description, mode, children }: {
@@ -10,6 +11,7 @@ export default function AuthLayout({ title, description, mode, children }: {
   return (
     <div className="container-page auth-page" data-mode={mode}>
       <section className="onboarding" aria-labelledby="auth-title">
+        <div className="geometry-layer"><CareerCube ambient /></div>
         <figure className="onboarding-art">
           <Image src="/images/career-onboarding.webp" alt="" fill sizes="(max-width: 767px) 90vw, (max-width: 1100px) 51vw, 540px" fetchPriority="low" />
           <figcaption>

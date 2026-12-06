@@ -2,26 +2,18 @@ import Image from "next/image";
 import Link from "next/link";
 import CareerScene from "@/components/CareerScene";
 import CompanyLogo from "@/components/CompanyLogo";
-import InternshipCard from "@/components/InternshipCard";
+import CareerCube from "@/components/CareerCube";
 import { getCurrentUser } from "@/lib/auth";
 import { publicCompanies } from "@/lib/companies";
-import { listingFields, openListings } from "@/lib/internships";
+import { openListings } from "@/lib/internships";
 import { prisma } from "@/lib/prisma";
 import { dashboardPath } from "@/lib/session-paths";
 
 export const metadata = { title: "InternBloom | Internships for students in Pakistan" };
 
-const journey = [
-  ["Discover opportunities", "Search by the work you want to do, the skills you already have, or the city where you study."],
-  ["Find the right match", "Compare work arrangements, stipends and requirements, then save the roles you want to revisit."],
-  ["Submit your application", "Complete your student profile and tell the employer what interests you about the role."],
-  ["Follow your progress", "See what you applied for and follow each decision from your workspace."],
-];
-
 export default async function HomePage() {
   const where = openListings();
-  const [featured, companies, groups, user] = await Promise.all([
-    prisma.internship.findMany({ where, orderBy: [{ postedDate: "desc" }, { id: "desc" }], take: 4, select: listingFields }),
+  const [companies, groups, user] = await Promise.all([
     publicCompanies(),
     prisma.internship.groupBy({ by: ["field"], where, _count: { _all: true }, orderBy: { field: "asc" } }),
     getCurrentUser(),
@@ -29,8 +21,20 @@ export default async function HomePage() {
   const fields = groups.map(group => ({ name: group.field, count: group._count._all }));
   const total = fields.reduce((count, field) => count + field.count, 0);
 
+  const guestOrStudent = !user || user.role === "USER";
+  const profile = user ? "/dashboard/profile" : "/login?callbackUrl=%2Fdashboard%2Fprofile";
+  const applications = user ? "/dashboard/applications" : "/login?callbackUrl=%2Fdashboard%2Fapplications";
+  const journey = [
+    { title: "Create your account", copy: "Open a student workspace to keep your shortlist and applications together.", href: user ? dashboardPath(user.role) : "/register", label: user ? "Open your workspace" : "Create a student account" },
+    { title: "Set up your profile or import your CV", copy: "Add your academic details manually or review suggestions from a PDF or DOCX.", href: guestOrStudent ? profile : undefined, label: "Open student profile" },
+    { title: "Discover relevant internships", copy: "Search by skill, compare requirements and save roles for later.", href: "/internships", label: "Browse internships" },
+    { title: "Submit your application", copy: "Open a listing and add your motivation. Your application uses your saved academic details.", href: "/internships", label: "Find a role to apply to" },
+    { title: "Track your progress", copy: "Check your application timeline whenever an employer updates it.", href: guestOrStudent ? applications : undefined, label: "Open application history" },
+  ];
+
   return (
     <div className="career-home">
+      <div className="geometry-layer home-geometry"><CareerCube ambient /></div>
       <section className="career-hero" aria-labelledby="career-title">
         <div className="career-hero-backdrop" aria-hidden="true">
           <Image src="/images/career-universe.webp" alt="" fill sizes="100vw" preload />
@@ -45,7 +49,7 @@ export default async function HomePage() {
               <input id="hero-search" className="input" name="q" maxLength={100} placeholder="Title, company or skill" />
               <button className="btn btn-primary" type="submit">Find internships <span aria-hidden="true">↗</span></button>
             </form>
-            <Link href="#new-opportunities" className="career-hero-jump"><span aria-hidden="true">↓</span> See what’s open</Link>
+            <Link href="#student-journey" className="career-hero-jump"><span aria-hidden="true">↓</span> See what’s open</Link>
           </div>
           <CareerScene fields={[...fields].sort((a, b) => b.count - a.count).slice(0, 3)} />
         </div>
@@ -56,14 +60,17 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section id="new-opportunities" className="container-page career-section" aria-labelledby="recent-title">
-        <header className="career-section-head">
-          <h2 id="recent-title">Recently posted</h2>
-          <Link href="/internships">Browse all internships <span aria-hidden="true">↗</span></Link>
+      <section id="student-journey" className="container-page career-section career-journey" aria-labelledby="journey-title">
+        <header>
+          <h2 id="journey-title">From search to your first application</h2>
+          <Link className="career-text-link" href="/internships">Start with a role <span aria-hidden="true">↗</span></Link>
         </header>
-        {featured.length ? <div className="featured-roles">
-          {featured.map((row, index) => <InternshipCard internship={row} key={row.id} featured={index === 0} />)}
-        </div> : <p className="text-muted">Check back for new internships.</p>}
+        <ol className="journey-line">
+          {journey.map(({ title, copy, href, label }, index) => <li key={title}>
+            <span className="journey-number" aria-hidden="true">0{index + 1}</span>
+            <div><h3>{title}</h3><p>{copy}</p>{href && <Link href={href}>{label}</Link>}</div>
+          </li>)}
+        </ol>
       </section>
 
       <section className="career-fields-band" aria-labelledby="fields-title">
@@ -85,18 +92,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="container-page career-section career-journey" aria-labelledby="journey-title">
-        <header>
-          <h2 id="journey-title">From search to<br />first application.</h2>
-          <Link className="career-text-link" href="/internships">Start with a role <span aria-hidden="true">↗</span></Link>
-        </header>
-        <ol className="journey-line">
-          {journey.map(([title, copy], index) => <li key={title}>
-            <span className="journey-number" aria-hidden="true">0{index + 1}</span>
-            <div><h3>{title}</h3><p>{copy}</p></div>
-          </li>)}
-        </ol>
-      </section>
 
       <section className="container-page career-section" aria-labelledby="companies-title">
         <header className="career-section-head">

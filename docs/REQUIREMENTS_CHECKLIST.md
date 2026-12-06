@@ -4,12 +4,12 @@ Local verification covers the implementation. Publication, the submission video 
 
 | # | PDF p. | Checklist text | Evidence | Verification | Status |
 |---:|---:|---|---|---|---|
-| 1 | 2 | MongoDB database, local or hosted (MongoDB cloud or Compass). | Local MongoDB replica set | Compose a seeded read and a persisted write | Passed |
+| 1 | 2 | MongoDB database, local or hosted (MongoDB cloud or Compass). | MongoDB Atlas and isolated local replica set | Production reads and writes plus local fixture checks | Passed |
 | 2 | 2 | A Prisma schema with at least 5 models, including User (with a role field) and your topic's main entities. | prisma/schema.prisma | Count 8 models and inspect the User role | Passed |
 | 3 | 2 | At least one one-to-many and one many-to-many relation, for example User → Orders and Order ↔ Products. | prisma/schema.prisma and docs/erd.png | Inspect Company–Internship and InternshipSkill links | Passed |
 | 4 | 2 | Migrations committed in prisma/migrations, and a seed script (prisma/seed.ts) that creates an admin account, a normal user and at least 20 records. | prisma/migrations/README.md and prisma/seed.ts | Use db push. Verified seed creates 24 internships and 5 accounts. | Instructor Clarification Required |
 | 5 | 2 | One shared Prisma Client instance (lib/prisma.ts), not a new client per request. | lib/prisma.ts | Inspect the client singleton | Passed |
-| 6 | 2 | At least 8 endpoints under app/api/, covering full CRUD (GET list, GET by id, POST, PUT/PATCH, DELETE) for your main entity. | app/api and docs/API.md | Count 11 application handlers and 20 method/path pairs; exercise listing CRUD | Passed |
+| 6 | 2 | At least 8 endpoints under app/api/, covering full CRUD (GET list, GET by id, POST, PUT/PATCH, DELETE) for your main entity. | app/api and docs/API.md | Count 12 application handlers and 21 method/path pairs; exercise listing CRUD | Passed |
 | 7 | 2 | At least one dynamic endpoint, for example app/api/products/[id]/route.ts. | app/api/internships/[id]/route.ts | Request a published slug and exercise a listing update | Passed |
 | 8 | 2 | Correct status codes: 200/201 on success, 400 for invalid input, 401 when not logged in, 403 when logged in but not allowed, 404 when not found, 500 for server errors. | lib/http.ts and tests/internbloom.spec.ts | Exercise expected success and denial status codes; inspect generic 500 mapping | Passed |
 | 9 | 2 | A consistent JSON error shape, for example { "error": "Product not found" }. | lib/http.ts | Assert JSON error envelope on protected requests | Passed |
@@ -35,12 +35,12 @@ Local verification covers the implementation. Publication, the submission video 
 | 29 | 3 | Secrets (DATABASE_URL, AUTH_SECRET, OAuth keys) live in .env, which is in .gitignore. Commit a .env.example with placeholder values instead. | .env.example and .gitignore | Inspect ignored paths and source package | Passed |
 | 30 | 3 | No password hashes or other sensitive fields in API responses. Use Prisma select to choose the fields you return. | lib/auth.ts and API select projections | Assert password hashes absent from API and session | Passed |
 | 31 | 3 | Friendly error pages, and no stack traces shown to users. | app/error.tsx and app/global-error.tsx | Inspect friendly generic errors and database-unavailable smoke test | Passed |
-| 32 | 3 | OAuth login (+3) | auth.ts and [Release 2 verification](TEST_REPORT.md#release-2-google-oauth-and-provider-enabled-regression) | Verified Google callback, USER role, repeat identity, logout and duplicate registration denial | Passed |
+| 32 | 3 | OAuth login (+3) | auth.ts and [Release 2 verification](TEST_REPORT.md#release-2-google-oauth-and-provider-enabled-regression) | Production tester confirmed sign-in, logout, redirect and repeat login; Atlas verified a single linked USER without provider tokens | Passed |
 | 33 | 3 | A third role with its own pages and permissions (+2) | app/employer and domain scopes | Verify a distinct employer role and company isolation | Passed |
 | 34 | 3 | Image upload for records, for example with UploadThing or Cloudinary (+2) | lib/companies.ts and components/dashboard/CompanyEditor.tsx | Verified real uploads, replacements, persistence, validation and company scope | Passed |
 | 35 | 3 | An AI feature with the Vercel AI SDK, such as a product Q&A chatbot or smart search over your data (+3) | Optional bonus left out of the selected 10-mark combination | No AI feature requested for implementation | Pending |
-| 36 | 3 | Deployed on Vercel with a hosted database, the live link working at grading time (+3) | docs/DEPLOYMENT.md | Publish separately, configure Atlas, and verify live URL | Pending |
-| 37 | 4 | Full source code. The GitHub/GitLab repo | [Semester repository](https://github.com/alishba-1805/Internbloom-Fullstack) and Release 1 source | Compare the local and remote `main` commit and inspect required files | Passed |
+| 36 | 3 | Deployed on Vercel with a hosted database, the live link working at grading time (+3) | docs/DEPLOYMENT.md and docs/TEST_REPORT.md | Verified live HTTPS and persistent Atlas reads and writes | Passed |
+| 37 | 4 | Full source code. The GitHub/GitLab repo | [Semester repository](https://github.com/alishba-1805/Internbloom-Fullstack) and final product release | Compare the local and remote `main` commit and inspect required files | Passed |
 | 38 | 4 | prisma/schema.prisma, the migrations and prisma/seed.ts | prisma/schema.prisma, prisma/seed.ts and prisma/migrations/README.md | Confirm MongoDB schema-evolution substitution | Instructor Clarification Required |
 | 39 | 4 | .env.example listing every variable the app needs, with placeholder values | .env.example | Compare names with server environment reads | Passed |
 | 40 | 4 | docs/erd.png: the final ERD | docs/erd.png and docs/erd.mmd | Visually inspect rendered model names, joins, keys and cardinalities | Passed |
@@ -62,4 +62,4 @@ Local verification covers the implementation. Publication, the submission video 
 | 4 | Show the database and hashed passwords in Prisma Studio | Studio bundled with Prisma 6.19.3 | Browser verified collection reads, user bcrypt fields and InternshipSkill references. Record these in the video. | Passed |
 | 5 | Original work and explainable AI assistance | [Viva guide](VIVA_GUIDE.md) and README disclosure | Review the code with every member | Pending |
 
-The selected bonus set totals +10 available marks. The employer role (+2), Cloudinary (+2), and Google OAuth (+3) are verified with the Atlas-backed local app. The separate Vercel deployment and its hosted verification (+3) are pending. The AI option is unselected.
+The selected bonus set totals +10 available marks. The employer role (+2), Cloudinary (+2), and Google OAuth (+3) are verified with the Atlas-backed local app. The separate Vercel deployment (+3) passed live Atlas read and write verification. The AI option is unselected. CV import is an additional product feature using local document parsing and is outside the bonus calculation.

@@ -24,6 +24,7 @@ export default async function StudentDashboard() {
       ["Saved internships", saved],
     ]} />
     <section className="mt-8">
+      <Link href="/dashboard/profile#cv" className="mb-4 inline-flex text-sm font-semibold text-leaf underline">Import details from your CV</Link>
       <div className="section-top"><h2>Recent applications</h2><Link href="/dashboard/applications">View history →</Link></div>
       <ApplicationTracker rows={applications.slice(0, 5)} area="dashboard" />
     </section>

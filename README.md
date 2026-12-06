@@ -70,7 +70,7 @@ Existing accounts keep their original hashes on reseed. Hosted demo seeds requir
 
 | Routes | Access |
 |---|---|
-| `/` · `/internships` · `/internships/[id]` · `/companies` · `/companies/[id]` · `/about` | Public |
+| `/` · `/internships` · `/internships/[id]` · `/companies` · `/companies/[id]` · `/about` · `/contact` · `/terms` · `/privacy` · `/cookies` | Public |
 | `/login` · `/register` | Guests. Signed-in users go to their workspace. |
 | `/apply` · `/dashboard` · `/dashboard/profile` · `/dashboard/saved` | Students |
 | `/dashboard/applications` · `/dashboard/applications/[id]` | Students, own applications |
@@ -91,10 +91,15 @@ Existing accounts keep their original hashes on reseed. Hosted demo seeds requir
 | `/api/saved` | GET and POST student. |
 | `/api/saved/[id]` | DELETE owning student. |
 | `/api/profile` | GET and PATCH signed-in user’s safe fields. |
+| `/api/profile/cv` | POST authenticated student, same-origin binary PDF or DOCX preview. |
 | `/api/admin/users` | GET admin. |
 | `/api/auth/[...nextauth]` | Auth.js-managed GET and POST. |
 
 [API guide and session setup](docs/API.md) · [Postman collection](docs/API_COLLECTION.json)
+
+## Student CV import
+
+Students can review suggestions from text-based PDF or DOCX files up to 2 MB in their profile. The importer supports explicitly labelled names, universities, degrees and semesters. Students can choose and edit suggestions before saving. Contact details, account credentials and role are outside the importer. The source file is processed temporarily and is never saved or sent to an AI service. Existing profile fields and application snapshots use the same MongoDB schema.
 
 ## Architecture and data
 
@@ -116,18 +121,18 @@ The schema defines eight collections. Company, User, Internship and Application 
 
 ## Group responsibilities and review
 
-The agreed allocations are implementation and viva responsibilities. Individual authorship and completed member work should be recorded after each member performs and reviews her work on the shared laptop.
+The agreed allocations are implementation and viva responsibilities. Individual authorship and completed member work should be recorded after each member performs and reviews her work on the shared laptop. The semester statement gives no per-member commit quota. Shared release commits do not establish who implemented individual features.
 
 | Member | Allocation | Feature ownership and review |
 |---|---:|---|
 | Alishba | 35% | `prisma/`, `auth.ts`, `proxy.ts`, internship data and API, integration, GitHub and deployment. Review migrations, role isolation and publication. |
 | Amna | 33% | Public design, navigation, company profiles, employer workspace, company edits and Cloudinary. Review mobile layouts and employer scope. |
-| Hafsa | 32% | Student workspace, profile, bookmarks, application forms and history, application API and status checks. Review form validation, duplicate submissions and withdrawal. |
+| Hafsa | 32% | Student workspace, CV-assisted profile, bookmarks, application workflows, validation and Server Actions. Review form feedback, ownership, duplicate submissions and withdrawal. |
 
 Use short turns on the shared laptop. The member leading each feature uses her verified repository-local Git identity when committing her own completed changes. One teammate runs the acceptance checklist and reviews the diff before integration. Alishba coordinates authorised remote writes. [Demo guide](docs/DEMO_GUIDE.md) · [Viva notes](docs/VIVA_GUIDE.md)
 
 ## Submission and limitations
 
-The [semester project repository](https://github.com/alishba-1805/Internbloom-Fullstack) contains the shared full-stack baseline on `main`. Release 2 verified real Google sign-in and Cloudinary uploads on the Atlas-backed local app. Google OAuth uses a test-authorized account. The Vercel URL and video are pending. The project uses synthetic demonstration records and lacks account recovery, email delivery and distributed sign-in throttling. Prisma 6 has reached end of maintenance and its CLI dependency advisories are tracked in the test report. [Test report](docs/TEST_REPORT.md) · [Rubric checklist](docs/REQUIREMENTS_CHECKLIST.md)
+The final product release is published on `main`. The separate Vercel deployment uses Atlas and passed production checks for database reads and writes, Credentials, role-based access, and Cloudinary upload. Production Google OAuth is configured in Testing mode. A tester reached the student workspace and Atlas confirmed the linked student identity. The tester also confirmed production logout, the protected-dashboard redirect and repeat sign-in. The submission video is pending. [GitHub repository](https://github.com/alishba-1805/Internbloom-Fullstack) · [Live deployment](https://internbloom-fullstack.vercel.app) The project uses synthetic demonstration records and lacks account recovery, email delivery and distributed sign-in throttling. Prisma 6 has reached end of maintenance and its CLI dependency advisories are tracked in the test report. [Test report](docs/TEST_REPORT.md) · [Rubric checklist](docs/REQUIREMENTS_CHECKLIST.md)
 
 Claude Code assisted with the Assignment 3 frontend. Codex assisted with the semester migration, implementation, verification, and documentation. ImageGen created the glass career gateway and the student onboarding artwork. The team can explain the interactive scene, visual design and motion using the frontend architecture notes. Members must review and explain the code they present.

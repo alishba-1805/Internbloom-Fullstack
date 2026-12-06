@@ -934,6 +934,40 @@
               }
             }
           ]
+        },
+        {
+          "name": "Preview student CV",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{baseUrl}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/pdf"
+              }
+            ],
+            "body": {
+              "mode": "file",
+              "file": {
+                "src": ""
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/profile/cv",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "profile",
+                "cv"
+              ]
+            },
+            "description": "Sign in as a student. Select a synthetic PDF in the binary body. For DOCX use the Open XML Word Content-Type. 200 returns only identifiable fields and makes no profile change. Expected denials include 401, 403, 413, 415 and 422."
+          }
         }
       ]
     }

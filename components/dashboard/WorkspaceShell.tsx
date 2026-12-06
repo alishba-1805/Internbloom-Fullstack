@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CareerCube from "@/components/CareerCube";
 import type { ReactNode } from "react";
 import { logout } from "@/app/actions/session";
 import WorkspaceNav from "@/components/dashboard/WorkspaceNav";
@@ -24,6 +25,7 @@ export default function WorkspaceShell({ area, name, children }: { area: Area; n
         </form>
       </aside>
       <div className="workspace-content">
+        <div className="geometry-layer"><CareerCube ambient /></div>
         <nav className="mb-3 text-sm text-muted" aria-label="Breadcrumb">
           <Link href="/" className="hover:underline">Home</Link><span aria-hidden="true"> / </span>
           <Link href={`/${area}`} className="hover:underline">{title}</Link>

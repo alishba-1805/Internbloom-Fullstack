@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import CareerCube from "@/components/CareerCube";
 import { useEffect, useRef, type PointerEvent } from "react";
 
 type SceneField = { name: string; count: number };
@@ -31,11 +32,7 @@ export default function CareerScene({ fields }: { fields: SceneField[] }) {
   return (
     <div className="career-scene" onPointerMove={move} onPointerLeave={reset}>
       <div className="career-scene-stage" ref={stage}>
-        <div className="scene-cube" aria-hidden="true">
-          {["front", "back", "top", "bottom", "left", "right"].map(face =>
-            <span className={`cube-face cube-${face}`} key={face} />
-          )}
-        </div>
+        <CareerCube />
         {fields.length > 0 && <ul className="scene-fields" aria-label="Explore popular career fields">
           {fields.map(({ name, count }) => <li key={name}>
             <Link href={`/internships?field=${encodeURIComponent(name)}`}>

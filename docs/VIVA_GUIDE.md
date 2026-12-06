@@ -66,6 +66,8 @@ The student ID comes from the Auth.js session and verified database record. The 
 
 | Question | Easy-English answer |
 |---|---|
+| How does CV import work? | [ProfileEditor:23](../components/dashboard/ProfileEditor.tsx#L23) posts a synthetic PDF or DOCX. The [CV Route Handler:10](../app/api/profile/cv/route.ts#L10) checks role, origin and size. [importCv:167](../lib/cv-import.ts#L167) returns supported suggestions. The [profile action:64](../app/actions/mutations.ts#L64) only runs after the student reviews and saves. |
+| Is the CV retained? | The uploaded bytes and preview are temporary. The account email, role and password cannot be changed by the importer. Only validated profile fields the student saves are stored. |
 | What state survives refresh? | The saved profile, bookmarks and applications are in MongoDB. Text still being typed is React state. |
 | What happens when two identical submissions arrive together? | The database index protects the student–internship pair. The transaction also checks the listing is available. A second submission returns a conflict. |
 | Where is validation done? | The browser gives quick feedback. The server checks the ID, user, role, profile, deadline, motivation and confirmation. |

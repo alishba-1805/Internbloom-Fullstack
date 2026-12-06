@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./internbloom.css";
 @import "./career-universe.css";
+@import "./final-polish.css";
 
 @theme {
   /* Keep the existing utility names so public pages and workspaces use the same palette. */

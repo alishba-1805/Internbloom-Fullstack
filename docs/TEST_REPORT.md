@@ -93,6 +93,18 @@ Chrome passed 36 focused page and viewport checks at 375, 768, 1366, 1440, and 1
 
 In three unthrottled 390 px Chrome runs, mobile LCP was 0.71–1.20 s (median 0.94 s), with server time to first byte of 0.36–0.58 s. The 1440 px sample measured 0.98 s LCP and 0.47 s time to first byte. CLS was zero in all four runs. The responsive hero transferred about 10 KB on mobile and 32 KB on desktop. These local samples used the Atlas-backed preview and do not represent production field data.
 
-## Pending external checks
+## Production verification
 
-Public Vercel deployment with Atlas and the recorded submission video are pending.
+Release 2 commit `a058e3c6d3d13d4b0770044f6ecc47c44f8ac81d` was deployed in the dedicated Vercel Hobby project using Node.js 24 and the Mumbai function region. Public HTTPS pages rendered at 375 and 1366 px. The public catalogue read Atlas, and controlled synthetic writes exercised registration, Credentials, applications, bookmarks, and moderation. API checks verified 401 for signed-out access, 403 for a student calling an admin endpoint, and 404 for records outside student and employer ownership. The existing Atlas policy allowed the deployment and was left unchanged. [Live deployment](https://internbloom-fullstack.vercel.app)
+
+Production Cloudinary accepted a synthetic PNG, rejected invalid image content, persisted the resulting logo in Atlas, and rendered it after refresh. Employer denial and the unchanged company record were verified. Campaign fixtures and the test image were removed. The deployed Google provider advertises the canonical HTTPS callback. The tester reported returning to the student workspace. A production Atlas read confirmed one Google identity linked to a USER without stored provider tokens. The tester subsequently confirmed logout, the protected-dashboard redirect and repeat sign-in. A second read confirmed that the same production database still contains one Google identity linked to a USER, without provider tokens.
+
+## Academic candidate verification
+
+Read all five pages of the semester brief and checked each requirement against the implementation. The MongoDB migration substitution still needs instructor confirmation. Prisma Studio 6.19.3 was verified in the previous campaign. The video, confirmed individual contributions and portal submission remain academic tasks.
+
+The two focused local browser tests passed against the existing isolated fixture. CV coverage included labelled PDF, partial and ambiguous DOCX, blank and malformed PDF, executable signature, DOCX macro entry, over-limit size, cross-origin requests and role denials. A student reviewed selected fields, corrected one suggestion, saved and reloaded the profile, and saw the saved value in the application form. No schema change or reseed was required. The unaffected production CRUD, roles, bookmarks and Cloudinary checks remain in the release evidence.
+
+Chrome passed 43 targeted renders at 375, 768, 1366 and 1440 px. The checks covered the student journey, catalog placement, both auth pages, student profile, three workspaces, profile and company details, contact and policy pages, pointer response and reduced-motion behavior. Lint, TypeScript, production build and Git whitespace checks passed. The final source package is a submission candidate until the video link is included.
+
+The recorded submission video is pending.

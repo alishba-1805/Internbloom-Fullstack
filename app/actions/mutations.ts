@@ -63,7 +63,12 @@ export async function removeBookmark(_previous: FormState, form: FormData) {
 
 export async function saveProfile(_previous: FormState, form: FormData) {
   return run(async () => {
-    await updateProfile(await requireActor("USER"), Object.fromEntries(form));
+    const fields = ["name", "university", "degree", "semester"];
+    const input = Object.fromEntries(fields.flatMap(field => {
+      const value = form.get(field);
+      return typeof value === "string" && value.trim() ? [[field, value]] : [];
+    }));
+    await updateProfile(await requireActor("USER"), input);
     return { success: "Profile updated." };
   });
 }
