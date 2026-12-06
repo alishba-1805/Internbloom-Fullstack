@@ -87,7 +87,7 @@ The profile editor sends a bounded binary request to the student-only CV Route H
 
 ## Career Universe frontend
 
-The public experience uses an obsidian canvas, magenta light and a geometric sans-serif hierarchy. The homepage opens with a full-width career gateway and keeps the search in a readable part of the scene. Featured roles, field links, the application journey and company links use distinct arrangements. Operational workspaces use quieter surfaces and reserve accents for navigation and status.
+The public experience uses an obsidian canvas, magenta light and a geometric sans-serif hierarchy. Shared fluid gutters and panel spacing apply across the site. Catalogues and management workspaces use wider shells, while auth forms and reading pages retain narrower measures. The catalogue chooses columns from its actual result width, independently of the viewport breakpoint that places its filters. The homepage opens with a full-width career gateway and keeps the search in a readable part of the scene. Featured roles, field links, the application journey and company links use distinct arrangements. Operational workspaces use quieter surfaces and reserve accents for navigation and status.
 
 The homepage remains a Server Component. It sends only public field names and opening counts to `components/CareerScene.tsx`. Six CSS faces form a cube and three field links sit at different Z positions. Pointer input updates two CSS variables through one scheduled animation frame. Touch and reduced-motion users retain the same field links in a fixed view. The timeline uses a CSS view timeline to draw its progress line as it enters the viewport. Browsers that lack that feature show a complete line. There is no WebGL requirement or continuous animation loop.
 

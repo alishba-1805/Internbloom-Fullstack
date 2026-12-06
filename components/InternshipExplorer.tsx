@@ -25,17 +25,17 @@ export default function InternshipExplorer({ filters, results, error }: {
   ].filter(([, , value]) => value);
 
   return (
-    <div className="container-page catalog-layout pt-7">
+    <div className="container-page catalog-layout page-section">
       <details className="catalog-filter" open>
         <summary>Search and filters</summary>
         <FilterBar values={filters} />
       </details>
-      <section className="catalog-results space-y-5" aria-label="Internship results">
+      <section className="catalog-results space-y-6" aria-label="Internship results">
         {error && <p role="alert" className="form-error">{error}</p>}
         {results && <>
           <div className="catalog-results-head">
-            {!active.length && <h2 className="text-lg font-bold text-forest">Recently posted</h2>}
-            <p className="font-semibold text-forest">{results.total} {results.total === 1 ? "internship" : "internships"} found</p>
+            {!active.length && <h2 className="text-xl font-bold text-forest md:text-2xl">Recently posted</h2>}
+            <p className="text-sm font-medium text-muted">{results.total} {results.total === 1 ? "internship" : "internships"} found</p>
             {active.length > 0 && <ul className="catalog-active" aria-label="Active filters">
               {active.map(([key, label, value]) => <li key={key}>
                 <Link href={resultsLink({ omit: key })} aria-label={`Remove ${label?.toLowerCase()}: ${value}`}>
@@ -44,7 +44,7 @@ export default function InternshipExplorer({ filters, results, error }: {
               </li>)}
             </ul>}
           </div>
-          {results.items.length ? <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {results.items.length ? <div className="catalog-results-grid">
             {results.items.map((row) => <InternshipCard key={row.id} internship={row} />)}
           </div> : <div className="card text-muted">
             <p>No internships match these filters.</p>

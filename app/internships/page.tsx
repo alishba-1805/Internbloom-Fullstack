@@ -23,7 +23,7 @@ export default async function InternshipsPage({ searchParams }: {
     error = problem.message;
   }
   return <>
-    <PageHeader title="Find an internship" description="Explore open roles by skill, city, or work arrangement." />
+    <PageHeader wide title="Find an internship" description="Explore open roles by skill, city, or work arrangement." />
     <InternshipExplorer filters={filters} results={results} error={error} />
   </>;
 }

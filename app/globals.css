@@ -43,11 +43,14 @@
 
 @layer components {
   .container-page {
-    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+    @apply mx-auto w-full;
+    max-width: var(--page-width, 92rem);
+    padding-inline: var(--page-gutter, clamp(1rem, 3vw, 3rem));
   }
 
   .card {
-    @apply rounded-2xl border border-line p-5;
+    @apply rounded-2xl border border-line;
+    padding: var(--panel-padding, clamp(1rem, 2.1vw, 1.75rem));
     background: #18121f;
     box-shadow: 0 12px 32px rgb(3 2 10 / 24%), inset 0 1px rgb(255 255 255 / 4%);
   }

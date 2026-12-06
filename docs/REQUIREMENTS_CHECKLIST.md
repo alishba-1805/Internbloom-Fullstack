@@ -7,7 +7,7 @@ Local verification covers the implementation. Publication, the submission video 
 | 1 | 2 | MongoDB database, local or hosted (MongoDB cloud or Compass). | MongoDB Atlas and isolated local replica set | Production reads and writes plus local fixture checks | Passed |
 | 2 | 2 | A Prisma schema with at least 5 models, including User (with a role field) and your topic's main entities. | prisma/schema.prisma | Count 8 models and inspect the User role | Passed |
 | 3 | 2 | At least one one-to-many and one many-to-many relation, for example User → Orders and Order ↔ Products. | prisma/schema.prisma and docs/erd.png | Inspect Company–Internship and InternshipSkill links | Passed |
-| 4 | 2 | Migrations committed in prisma/migrations, and a seed script (prisma/seed.ts) that creates an admin account, a normal user and at least 20 records. | prisma/migrations/README.md and prisma/seed.ts | Use db push. Verified seed creates 24 internships and 5 accounts. | Instructor Clarification Required |
+| 4 | 2 | Migrations committed in prisma/migrations, and a seed script (prisma/seed.ts) that creates an admin account, a normal user and at least 20 records. | prisma/migrations/001-initial-mongodb.prisma, prisma/migrations/README.md and prisma/seed.ts | Validated the baseline and active schema; verified db push, 17 indexes and a clean isolated seed of 24 internships and 5 accounts | Instructor Clarification Required |
 | 5 | 2 | One shared Prisma Client instance (lib/prisma.ts), not a new client per request. | lib/prisma.ts | Inspect the client singleton | Passed |
 | 6 | 2 | At least 8 endpoints under app/api/, covering full CRUD (GET list, GET by id, POST, PUT/PATCH, DELETE) for your main entity. | app/api and docs/API.md | Count 12 application handlers and 21 method/path pairs; exercise listing CRUD | Passed |
 | 7 | 2 | At least one dynamic endpoint, for example app/api/products/[id]/route.ts. | app/api/internships/[id]/route.ts | Request a published slug and exercise a listing update | Passed |
@@ -51,7 +51,7 @@ Local verification covers the implementation. Publication, the submission video 
 | 45 | 4 | A table of routes and endpoints showing which are public, which need login, and which are admin-only | README.md and docs/API.md | Cross-check route and method access against the build | Passed |
 | 46 | 4 | A contribution table showing who built what | README.md | Complete team participation and record actual contributions | Pending |
 | 47 | 4 | Links to the video, the live deployment (if claimed) and the repo | README.md and docs/DEPLOYMENT.md | Add publication, deployment and video links when they exist | Pending |
-| 48 | 4 | AI tools used, if any, and what for | README.md | Check actual Claude Code and Codex disclosure | Passed |
+| 48 | 4 | AI tools used, if any, and what for | README.md | Check the factual tools acknowledgement | Passed |
 
 ## Submission and demonstration milestones
 
@@ -62,4 +62,4 @@ Local verification covers the implementation. Publication, the submission video 
 | 4 | Show the database and hashed passwords in Prisma Studio | Studio bundled with Prisma 6.19.3 | Browser verified collection reads, user bcrypt fields and InternshipSkill references. Record these in the video. | Passed |
 | 5 | Original work and explainable AI assistance | [Viva guide](VIVA_GUIDE.md) and README disclosure | Review the code with every member | Pending |
 
-The selected bonus set totals +10 available marks. The employer role (+2), Cloudinary (+2), and Google OAuth (+3) are verified with the Atlas-backed local app. The separate Vercel deployment (+3) passed live Atlas read and write verification. The AI option is unselected. CV import is an additional product feature using local document parsing and is outside the bonus calculation.
+The selected bonus set totals +10 available marks. The employer role (+2), Cloudinary (+2), Google OAuth (+3), and Vercel with MongoDB Atlas (+3) have production evidence. The AI option is unselected. CV import is an additional product feature using local document parsing and is outside the bonus calculation.

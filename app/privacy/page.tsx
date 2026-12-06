@@ -6,7 +6,7 @@ export const metadata = { title: "Privacy Policy" };
 export default function PrivacyPage() {
   return <>
     <PageHeader title="Privacy Policy" description="How the academic demonstration handles account, application and CV information." />
-    <div className="container-page legal-copy">
+    <div className="container-page container-reading legal-copy">
       <h2>Account and application data</h2>
       <p>MongoDB Atlas stores your account, profile and bookmarks. Password-based accounts store a password hash. When you apply, the submitted profile snapshot and application are visible to you, the assigned employer and administrators who handle the demonstration.</p>
       <h2>CV import</h2>

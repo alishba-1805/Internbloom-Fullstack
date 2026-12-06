@@ -18,12 +18,11 @@ export default function Footer({ links }: { links: NavLink[] }) {
             <Image src="/icon.svg" alt="" width={30} height={30} />InternBloom
           </Link>
           <p className="mt-3 max-w-xs text-sm leading-6">Connecting ambitious students with meaningful internship opportunities.</p>
-          <p className="mt-3 max-w-xs text-sm leading-6 text-muted">An independent student academic project. FAST-NUCES does not operate this recruitment service.</p>
         </div>
         <section aria-labelledby="footer-contact">
           <h2 id="footer-contact">Project contact</h2>
           <address className="space-y-2 text-sm not-italic text-muted">
-            <p>FAST-NUCES, A.K. Brohi Road, H-11/4, Islamabad, Pakistan.</p>
+            <p>A.K. Brohi Road, H-11/4, Islamabad, Pakistan.</p>
             <p><a href="tel:+923295033541">03295033541</a></p>
             <p><a href="mailto:i242036@isb.nu.edu.pk">i242036@isb.nu.edu.pk</a></p>
           </address>
@@ -38,7 +37,7 @@ export default function Footer({ links }: { links: NavLink[] }) {
         </nav>
       </div>
       <div className="border-t border-line">
-        <p className="container-page py-4 text-sm text-muted">Copyright © 2026 InternBloom. All rights reserved. · CS4032 Group 41</p>
+        <p className="container-page py-4 text-sm text-muted">Copyright © 2026 InternBloom. All rights reserved.</p>
       </div>
     </footer>
   );

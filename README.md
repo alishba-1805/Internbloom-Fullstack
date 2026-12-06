@@ -1,138 +1,116 @@
-<p align="center"><img src="public/images/logo.svg" width="260" alt="InternBloom"></p>
+<p align="center"><img src="app/icon.svg" width="72" height="72" alt="InternBloom sprout"></p>
 
-# InternBloom
+<h1 align="center">InternBloom</h1>
+<p align="center">A full-stack internship portal for university students.</p>
+<p align="center"><a href="https://internbloom-fullstack.vercel.app"><strong>Live website</strong></a> · <a href="https://github.com/alishba-1805/Internbloom-Fullstack"><strong>Source repository</strong></a> · <a href="docs/API.md">API reference</a></p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.js-16-17111e" alt="Next.js 16">
+  <img src="https://img.shields.io/badge/React-19-251829" alt="React 19">
+  <img src="https://img.shields.io/badge/TypeScript-typed-3a2c40" alt="TypeScript">
+  <img src="https://img.shields.io/badge/MongoDB-Prisma%206.19.3-8c3f71" alt="MongoDB with Prisma 6.19.3">
+</p>
 
-**Your first step towards more.** InternBloom is an internship portal for university students in Pakistan. Students can explore roles, save opportunities and track applications. Employers manage their own company’s openings and review candidates. Administrators moderate listings and oversee the platform.
+![InternBloom’s magenta glass career gateway](public/images/career-universe.webp)
 
-CS4032 Web Programming · BS Cyber Security · Fall 2026 · Group 41 · Topic 48 · Internship Portal for Students
+InternBloom gives students a place to discover internships, save openings, and follow their applications. Employers review submissions for their own company, and administrators moderate listings and assign employer access. The live site uses fictional demonstration records and is an independent academic project.
 
-| Member | Roll number | Group role |
-|---|---|---|
-| Alishba Inam | 24i-2036 | Group Leader |
-| Amna Zainab | 24i-2085 | Group Member |
-| Hafsa Naeem | 24i-2001 | Group Member |
+**CS4032 Web Programming · Group 41 · Topic 48 · Internship Portal for Students**
 
-## Run locally
+## Explore the product
 
-Use Node.js 24 and npm. InternBloom uses Next.js 16.4.6 App Router, React 19.3.0, TypeScript, Tailwind 4.3.3, Prisma CLI/Client 6.19.3, MongoDB, Auth.js 5.0.0-beta.32 with Credentials and JWT sessions, and bcryptjs 3.0.3.
+<table>
+<tr>
+<td width="50%"><img src="docs/media/home.webp" alt="InternBloom homepage with the Career Universe gateway"></td>
+<td width="50%"><img src="docs/media/discovery.webp" alt="Internship discovery with its filter sidebar and spacious role cards"></td>
+</tr>
+<tr><td>Career Universe homepage</td><td>Search and discovery</td></tr>
+</table>
 
-1. Run `npm install`. The install hook generates Prisma Client.
-2. Copy `.env.example` to `.env` and set the generated `AUTH_SECRET`. Use the password in the next section as `DEMO_ACCOUNT_PASSWORD` for the local demonstration. Keep the predefined `AUTH_URL` for `http://localhost:3000`.
-3. Start a MongoDB replica set. For a local standalone machine with `mongod` on PATH, run these commands in PowerShell from the app directory:
-
-   ```powershell
-   New-Item -ItemType Directory -Force .local-mongo | Out-Null
-   mongod --dbpath .local-mongo --port 27841 --bind_ip 127.0.0.1 --replSet internbloom-local
-   ```
-
-   In a second terminal run `node tests/setup-local-db.mjs` once the server is listening. A hosted MongoDB Atlas database already supplies replica-set support. Use a database belonging to this project.
-
-4. Run the following commands and open `http://localhost:3000`.
-
-   ```sh
-   npx prisma validate
-   npx prisma generate
-   npx prisma db push
-   npx prisma db seed
-   npm run dev
-   ```
-
-Generate a unique secret using `node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'))"`. Keep `.env` private.
-
-Run `npm run lint`, `npm run typecheck`, and `npm run build` to verify the project. Run `npm run start` to serve the build. [Deployment steps](docs/DEPLOYMENT.md) · [Verification](docs/TEST_REPORT.md)
-
-MongoDB uses `db push` to sync collections and indexes. Confirm this Prisma Migrate substitution with the instructor. The Studio bundled with Prisma 6.19.3 was verified against the local replica set, including the synthetic bcrypt hashes. Run `npx prisma studio --hostname 127.0.0.1` to open it for the database demo. [Schema history](prisma/migrations/README.md) · [Requirements notes](docs/REQUIREMENTS_NOTES.md)
-
-### Local demo accounts
-
-Set the sample local seed password to `LocalBloom!2026`. These addresses use a reserved fictional domain.
-
-| Account | Email | Workspace |
-|---|---|---|
-| Student A | `student-a@internbloom.example` | `/dashboard` |
-| Student B | `student-b@internbloom.example` | `/dashboard` |
-| CedarByte recruiter | `employer-a@internbloom.example` | `/employer` |
-| FalconShield recruiter | `employer-b@internbloom.example` | `/employer` |
-| Administrator | `admin@internbloom.example` | `/admin` |
-
-Existing accounts keep their original hashes on reseed. Hosted demo seeds require distinct student, employer and admin passwords. Share privileged credentials privately with the grader.
-
-## Permissions and routes
-
-| Area | Public visitor | Student (USER) | Employer | Admin |
-|---|---|---|---|---|
-| Public catalog | Browse and search | Browse and search | Browse and search | Browse and search |
-| Student profile and bookmarks | Sign in | Own | — | — |
-| Applications | Sign in | Submit, read or withdraw own | Read and review company applicants | Read and review all |
-| Internships | Published detail | Published detail | Create and edit own drafts, request review, close and delete eligible listings | Full CRUD and moderation for all companies |
-| Companies | Public profiles | Public profiles | Edit assigned company | Create and edit all companies |
-| Accounts | Register a student | Own profile | Own profile | View safe records and assign employers |
-
-| Routes | Access |
+| Workspace | What you can do |
 |---|---|
-| `/` · `/internships` · `/internships/[id]` · `/companies` · `/companies/[id]` · `/about` · `/contact` · `/terms` · `/privacy` · `/cookies` | Public |
-| `/login` · `/register` | Guests. Signed-in users go to their workspace. |
-| `/apply` · `/dashboard` · `/dashboard/profile` · `/dashboard/saved` | Students |
-| `/dashboard/applications` · `/dashboard/applications/[id]` | Students, own applications |
-| `/employer` · `/employer/company` · `/employer/internships` · `/employer/internships/new` · `/employer/internships/[id]/edit` · `/employer/applications` · `/employer/applications/[id]` | Employers, assigned company |
-| `/admin` · `/admin/users` · `/admin/companies` · `/admin/companies/[id]` · `/admin/internships` · `/admin/internships/new` · `/admin/internships/[id]/edit` · `/admin/applications` · `/admin/applications/[id]` | Administrators |
+| **Student** | Build a profile, review CV suggestions, search and bookmark internships, apply, follow application status, and withdraw eligible applications. |
+| **Employer** | Maintain the assigned company profile and logo, manage its listings, submit drafts for moderation, and review its applicants. |
+| **Administrator** | Oversee internships, companies, students and applications. Assign employers and publish moderated listings. |
 
-### JSON API
+**CV-assisted profile.** Students can preview suggestions from a text-based PDF or DOCX up to 2 MB. Explicitly labelled name, university, degree and semester are copied into the editable form only when selected. The profile changes on **Save profile**. The raw file is not stored or sent to an external AI service. Applications use the saved profile and keep a submission-time snapshot.
 
-| Endpoint | Methods and access |
+**Career Universe.** The homepage combines a pointer-responsive, six-faced CSS 3D cube with live career-field links and a scroll-linked student journey. Shared decorative geometry respects reduced motion and stays outside pointer and keyboard interactions.
+
+## Architecture
+
+Next.js App Router serves public pages, three protected workspaces, JSON Route Handlers and form Server Actions. Server Components read MongoDB through one shared Prisma Client. Auth.js verifies Credentials or Google sign-in and manages JWT sessions. The Proxy gates private routes, while handlers and mutations check the current database role and record ownership.
+
+The eight models cover accounts, companies, internships, skills, bookmarks and applications. Company-to-internship is one-to-many, and `InternshipSkill` joins internships and skills. [Architecture](docs/architecture.md) · [Prisma schema](prisma/schema.prisma)
+
+![InternBloom entity relationship diagram](docs/erd.png)
+
+## Local setup
+
+Use **Node.js 24**, **npm**, and a MongoDB replica set. Tailwind handles styling, bcrypt hashes Credentials passwords, and Cloudinary stores approved company logos.
+
+1. Install the locked dependencies with `npm ci`. Copy [`.env.example`](.env.example) to `.env`.
+2. Set `DATABASE_URL` to a dedicated local database, set `AUTH_URL=http://localhost:3000`, and generate a private `AUTH_SECRET`. For local demo seeding, set `DEMO_ACCOUNT_PASSWORD` to the synthetic password below.
+3. If starting a local MongoDB process, create a data directory such as `.local-mongo` and run `mongod --replSet internbloom-local --port 27841 --bind_ip 127.0.0.1 --dbpath .local-mongo`. In another shell, run `node tests/setup-local-db.mjs` to initialize it.
+4. Check that your database target is the local demo database, then run:
+
+```sh
+npx prisma validate
+npx prisma generate
+npx prisma db push
+npx prisma db seed
+npm run dev
+```
+
+Prisma 6.19.3 uses `db push` for MongoDB collection and index changes. The versioned baseline and an isolated replica-set verifier live under [prisma/migrations](prisma/migrations/README.md). The academic substitution for `migrate dev` remains subject to instructor confirmation. Use `npx prisma studio --hostname 127.0.0.1` for the synthetic records and bcrypt-hash demo.
+
+### Environment and local accounts
+
+| Variables | Use |
 |---|---|
-| `/api/register` | POST public registration |
-| `/api/internships` | GET public search. POST admin or assigned employer. |
-| `/api/internships/[id]` | GET public published detail. PATCH and DELETE admin or owning employer. |
-| `/api/companies` | GET public. POST admin. |
-| `/api/companies/[id]` | GET public. PATCH admin or assigned employer. |
-| `/api/applications` | GET scoped to signed-in role. POST student. |
-| `/api/applications/[id]` | GET or PATCH by owner, owning employer or admin. Student PATCH only withdraws. |
-| `/api/saved` | GET and POST student. |
-| `/api/saved/[id]` | DELETE owning student. |
-| `/api/profile` | GET and PATCH signed-in user’s safe fields. |
-| `/api/profile/cv` | POST authenticated student, same-origin binary PDF or DOCX preview. |
-| `/api/admin/users` | GET admin. |
-| `/api/auth/[...nextauth]` | Auth.js-managed GET and POST. |
+| `DATABASE_URL`, `AUTH_SECRET`, `AUTH_URL` | Database connection and authenticated app origin. |
+| `DEMO_ACCOUNT_PASSWORD` | Local synthetic seed password. |
+| `DEMO_EMPLOYER_PASSWORD`, `DEMO_ADMIN_PASSWORD` | Optional on loopback. Hosted seed passwords must be distinct. |
+| `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` | Optional Google OAuth client. |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Optional company logo storage. |
 
-[API guide and session setup](docs/API.md) · [Postman collection](docs/API_COLLECTION.json)
+Use **`LocalBloom!2026`** only for the local synthetic seed.
 
-## Student CV import
+| Role | Synthetic login |
+|---|---|
+| Student | `student-a@internbloom.example` or `student-b@internbloom.example` |
+| Employer | `employer-a@internbloom.example` or `employer-b@internbloom.example` |
+| Admin | `admin@internbloom.example` |
 
-Students can review suggestions from text-based PDF or DOCX files up to 2 MB in their profile. The importer supports explicitly labelled names, universities, degrees and semesters. Students can choose and edit suggestions before saving. Contact details, account credentials and role are outside the importer. The source file is processed temporarily and is never saved or sent to an AI service. Existing profile fields and application snapshots use the same MongoDB schema.
+Keep actual environment files and hosted demo passwords private. Check a release with `npm run lint`, `npm run typecheck`, and `npm run build`.
 
-## Architecture and data
+## Routes, API and safeguards
 
-Server Components read through a shared Prisma Client. The public search uses URL filters and the registration form uses browser fetch. REST handlers and Server Actions reuse the server-side business rules. Next.js Proxy manages early navigation while private pages, handlers and actions reload the current database user for authorisation.
+| Access | Main routes |
+|---|---|
+| Public | `/`, `/internships`, internship details, `/companies`, company profiles, `/about`, `/contact`, and policy pages. |
+| Guests | `/login` and `/register`. Signed-in users go to their workspace. |
+| Student | `/dashboard`, `/dashboard/profile`, `/dashboard/saved`, own application history, and `/apply`. |
+| Employer | `/employer`, with company, listings and applicant management scoped to the assigned company. |
+| Admin | `/admin`, with cross-company management and moderation. |
 
-The schema defines eight collections. Company, User, Internship and Application carry the core records. Skill and InternshipSkill implement a many-to-many relationship. SavedInternship links students to bookmarked opportunities and Account stores optional Google provider identities. An initial seed creates eight companies, 24 internships, 53 skills, five accounts, four applications and four bookmarks.
+Public JSON reads cover the catalogue and companies. Registration always creates a student. Protected mutation endpoints scope internships to administrators or the assigned employer, and application and bookmark access to the current user or permitted staff. CV preview is a same-origin student request. [Endpoint permissions and examples](docs/API.md) · [Postman collection](docs/API_COLLECTION.json)
 
-![Entity-relationship diagram](docs/erd.png)
+Passwords are hashed with bcrypt. Writes check origin, input, role and ownership. Database indexes protect duplicate applications and bookmarks. Closed or expired internships reject new applications. Employers submit listings for moderation, and administrator publication controls what the public catalogue shows. The CV route bounds file size and accepts only supported PDF and DOCX content.
 
-[Architecture and workflows](docs/architecture.md) · [Editable ERD](docs/erd.mmd) · [Prisma schema](prisma/schema.prisma)
+**Deployment.** The semester deployment uses Vercel, MongoDB Atlas, Google OAuth in Testing mode, and Cloudinary. [Deployment guide](docs/DEPLOYMENT.md) · [Test evidence](docs/TEST_REPORT.md) · [Assignment checklist](docs/REQUIREMENTS_CHECKLIST.md)
 
-### Business rules and security
+## Team responsibilities
 
-- Public registration creates USER accounts. The password is bcrypt-hashed and credentials are checked by Auth.js. Sessions expose the user ID and role. API responses use selected safe fields.
-- Students can apply to published, unexpired internships with a completed profile. The server assigns ownership from the session and stores a profile snapshot. The unique student–internship index blocks duplicate and simultaneous submissions. Withdrawal retains the record and prevents reapplication.
-- Employer operations are scoped to the employer’s current company. An administrator approves publication. Application review enforces valid status transitions and records a timeline. Accepted, rejected and withdrawn applications are terminal.
-- Listings require valid deadlines, existing companies and non-negative stipends. Published or pending records require workflow changes before deletion. Referenced records are retained to preserve history. Bookmarks use a unique index.
-- Database roles and record ownership are checked in each private entry point. Cookie-authenticated JSON writes validate their origin and content type. Auth callbacks accept validated application paths. Validation and business conflicts return safe feedback.
+These are assigned areas. Confirm each member’s actual work before the academic submission.
 
-## Group responsibilities and review
+| Member | Responsibility |
+|---|---|
+| **Alishba Inam** · 24i-2036 · Group Leader | **Full-Stack Architecture, Database and Security.** Architecture and integration; Prisma models, indexes and Atlas; bcrypt, JWT and OAuth; Proxy, RBAC and authorization; internship APIs and admin workspace; security verification, GitHub, Vercel and releases. |
+| **Amna Zainab** · 24i-2085 | **Frontend Engineering and Employer Module.** Career Universe design, CSS 3D and motion; responsive components, homepage, navigation and company profiles; employer workspace and company management; Cloudinary uploads and visual and employer tests. |
+| **Hafsa Naeem** · 24i-2001 | **Student Module and Application Workflows.** Student workspace and profile; PDF/DOCX import, validation and application prefill; persistence, bookmarks, APIs and Server Actions; status, withdrawal and ownership tests. |
 
-The agreed allocations are implementation and viva responsibilities. Individual authorship and completed member work should be recorded after each member performs and reviews her work on the shared laptop. The semester statement gives no per-member commit quota. Shared release commits do not establish who implemented individual features.
+### Academic notes
 
-| Member | Allocation | Feature ownership and review |
-|---|---:|---|
-| Alishba | 35% | `prisma/`, `auth.ts`, `proxy.ts`, internship data and API, integration, GitHub and deployment. Review migrations, role isolation and publication. |
-| Amna | 33% | Public design, navigation, company profiles, employer workspace, company edits and Cloudinary. Review mobile layouts and employer scope. |
-| Hafsa | 32% | Student workspace, CV-assisted profile, bookmarks, application workflows, validation and Server Actions. Review form feedback, ownership, duplicate submissions and withdrawal. |
-
-Use short turns on the shared laptop. The member leading each feature uses her verified repository-local Git identity when committing her own completed changes. One teammate runs the acceptance checklist and reviews the diff before integration. Alishba coordinates authorised remote writes. [Demo guide](docs/DEMO_GUIDE.md) · [Viva notes](docs/VIVA_GUIDE.md)
-
-## Submission and limitations
-
-The final product release is published on `main`. The separate Vercel deployment uses Atlas and passed production checks for database reads and writes, Credentials, role-based access, and Cloudinary upload. Production Google OAuth is configured in Testing mode. A tester reached the student workspace and Atlas confirmed the linked student identity. The tester also confirmed production logout, the protected-dashboard redirect and repeat sign-in. The submission video is pending. [GitHub repository](https://github.com/alishba-1805/Internbloom-Fullstack) · [Live deployment](https://internbloom-fullstack.vercel.app) The project uses synthetic demonstration records and lacks account recovery, email delivery and distributed sign-in throttling. Prisma 6 has reached end of maintenance and its CLI dependency advisories are tracked in the test report. [Test report](docs/TEST_REPORT.md) · [Rubric checklist](docs/REQUIREMENTS_CHECKLIST.md)
-
-Claude Code assisted with the Assignment 3 frontend. Codex assisted with the semester migration, implementation, verification, and documentation. ImageGen created the glass career gateway and the student onboarding artwork. The team can explain the interactive scene, visual design and motion using the frontend architecture notes. Members must review and explain the code they present.
+- **Demo video:** pending. [Demo guide](docs/DEMO_GUIDE.md) · [Viva notes](docs/VIVA_GUIDE.md)
+- **Known limitations:** No automated data-deletion schedule, account recovery, email delivery or distributed sign-in throttling. Prisma 6 is out of maintenance; remaining tooling advisories are documented. [Requirements notes](docs/REQUIREMENTS_NOTES.md) · [Dependency evidence](docs/TEST_REPORT.md)
+- **Tools acknowledgement:** Claude Code assisted with the original frontend. Codex assisted with backend setup, full-stack integration, frontend refinement and verification. ImageGen created selected visual assets.

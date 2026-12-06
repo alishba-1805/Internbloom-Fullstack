@@ -2,7 +2,7 @@
 
 Read each assigned file and run one successful flow and one denied flow. Use the snippets as starting points and explain what each line does in the actual file.
 
-## Alishba · Database, authentication and security
+## Alishba Inam · Full-Stack Architecture, Database and Security
 
 Open `prisma/schema.prisma`, `prisma/seed.ts`, `lib/prisma.ts`, `auth.ts`, `lib/auth.ts`, `proxy.ts`, `lib/internships.ts` and `app/api/internships/[id]/route.ts`.
 
@@ -32,7 +32,7 @@ The handler verifies the current database role and validates the origin and JSON
 | Why `db push`? | The selected Prisma MongoDB connector syncs collections and indexes through `db push`. The repository records schema evolution in Git. |
 | When do 401, 403 and 404 apply? | 401 means sign-in is needed. 403 means the session lacks the role or request permission. 404 also conceals records outside the caller’s scope. |
 
-## Amna · Design, companies and employer workspace
+## Amna Zainab · Frontend Engineering and Employer Module
 
 Open `app/layout.tsx`, `app/globals.css`, `app/internbloom.css`, `components/Navbar.tsx`, `components/dashboard/WorkspaceShell.tsx`, `app/employer/company/page.tsx`, `components/dashboard/CompanyEditor.tsx` and `lib/companies.ts`.
 
@@ -53,7 +53,7 @@ This async Server Component gets the signed-in employer’s company from the dat
 | How does image upload work? | The upload checks identity and company ownership, checks the image type and size, then decodes and re-encodes it before sending it to Cloudinary. MongoDB stores the returned URL and ID. |
 | How are tables usable on mobile? | The page fits the viewport. The table can scroll in its own keyboard-focusable region. |
 
-## Hafsa · Student applications and form state
+## Hafsa Naeem · Student Module and Application Workflows
 
 Open `components/ApplicationWorkspace.tsx`, `components/ApplicationForm.tsx`, `components/ApplicationTracker.tsx`, `app/actions/mutations.ts`, `lib/applications.ts`, `app/api/applications/route.ts` and `app/dashboard/applications/[id]/page.tsx`.
 

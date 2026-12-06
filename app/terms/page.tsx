@@ -6,7 +6,7 @@ export const metadata = { title: "Terms of Service" };
 export default function TermsPage() {
   return <>
     <PageHeader title="Terms of Service" description="Conditions for using the InternBloom academic demonstration." />
-    <div className="container-page legal-copy">
+    <div className="container-page container-reading legal-copy">
       <h2>What the portal is for</h2>
       <p>InternBloom demonstrates internship discovery, applications and employer review. The organisations and vacancies in the seeded catalogue are fictional. An application, interview status or acceptance in the portal does not represent an actual offer of work.</p>
       <h2>Responsible use</h2>

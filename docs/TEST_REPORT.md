@@ -33,9 +33,13 @@ To repeat the tests, configure the local replica set and use `mongodb://127.0.0.
 
 ## Dependency findings
 
-The Release 1 audit reports four high-severity entries in the Prisma CLI configuration tree (`prisma`, `@prisma/config`, `deepmerge-ts` 7.1.5 and `effect` 3.21.0). They also appear with `npm audit --omit=dev` because npm follows the Prisma Client peer link to the CLI. The application imports Prisma Client, while the affected configuration packages serve the CLI used for client generation, schema setup and Studio. The full audit also reports a low-severity development-only `minimatch` entry. Assess a scoped tooling patch in the hosted integration milestone. [Prisma release status](https://www.prisma.io/docs/orm/release-status) · [deepmerge-ts advisory](https://github.com/advisories/GHSA-ggr8-5vv4-36mx) · [Effect advisory](https://github.com/advisories/GHSA-7589-6fvf-x4pw) · [minimatch advisory](https://github.com/advisories/GHSA-3924-r96c-gp9w)
+The Release 1 audit reports four high-severity entries in the Prisma CLI configuration tree (`prisma`, `@prisma/config`, `deepmerge-ts` 7.1.5 and `effect` 3.21.0). They also appear with `npm audit --omit=dev` because npm follows the Prisma Client peer link to the CLI. The application imports Prisma Client, while the affected configuration packages serve the CLI used for client generation, schema setup and Studio. The full audit also reports a low-severity development-only `minimatch` entry. The compatibility and presentation audit resolved the Effect and minimatch findings, as noted below. [Prisma release status](https://www.prisma.io/docs/orm/release-status) · [deepmerge-ts advisory](https://github.com/advisories/GHSA-ggr8-5vv4-36mx) · [Effect advisory](https://github.com/advisories/GHSA-7589-6fvf-x4pw) · [minimatch advisory](https://github.com/advisories/GHSA-3924-r96c-gp9w)
 
 The Prisma 7 upgrade proposed by npm would remove MongoDB support. Prisma 8’s MongoDB connector is in Early Access. The baseline retains the tested Prisma 6.19.3 connector and Studio workflow. Run the Prisma CLI with the repository’s trusted configuration in controlled setup and build environments. [Prisma release status](https://www.prisma.io/docs/orm/release-status)
+
+The compatibility audit keeps Prisma CLI and Client at 6.19.3. The scoped overrides use Effect 3.22.1 under `@prisma/config` and minimatch 11.0.10 under the TypeScript ESLint parser. Full and `--omit=dev` audits each report three high entries that trace to one remaining advisory in `deepmerge-ts` 7.1.5 in the Prisma CLI configuration chain. npm follows Prisma Client’s peer link to the CLI even when development dependencies are omitted. The application does not import `deepmerge-ts`. The fixed version requires a breaking major upgrade of a Prisma configuration dependency and is unresolved in the supported MongoDB workflow. [Upstream advisory](https://github.com/advisories/GHSA-ggr8-5vv4-36mx)
+
+A fresh and separate loopback replica set passed validation of both the baseline snapshot and active schema, Prisma Client generation, `db push` and one initial seed. The read-only verifier checked all eight collections, 17 declared secondary indexes, 24 internships, 76 skill joins and hashed synthetic users for each role. The verified production Atlas database was not used for schema setup or seeding.
 
 ## Release 1 checks
 
@@ -108,3 +112,9 @@ The two focused local browser tests passed against the existing isolated fixture
 Chrome passed 43 targeted renders at 375, 768, 1366 and 1440 px. The checks covered the student journey, catalog placement, both auth pages, student profile, three workspaces, profile and company details, contact and policy pages, pointer response and reduced-motion behavior. Lint, TypeScript, production build and Git whitespace checks passed. The final source package is a submission candidate until the video link is included.
 
 The recorded submission video is pending.
+
+## Final compliance and layout verification
+
+The final layout passed 65 rendered checks across public pages, authentication and the three workspaces at 375, 768, 1024, 1366, 1440 and 1920 px. The catalogue used two columns from 768 through 1440 px and three at 1920 px. Search, sorting, filter resets, mobile navigation, reduced motion and hover without layout shift were checked.
+
+Three focused Playwright tests passed against the isolated local database. They covered public routes and search contracts, Credentials login and repeat logout, protected redirects, and CV preview, persistence and role isolation. A repeat-logout failure exposed session cookies being reissued by the proxy. Page-level proxy checks now read the session without refreshing its cookie, and the test confirms that the profile API returns 401 after logout. Lint, TypeScript, the production build and Git whitespace checks passed.

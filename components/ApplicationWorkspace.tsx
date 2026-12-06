@@ -10,7 +10,7 @@ export default function ApplicationWorkspace({ actor, row, existing }: {
 }) {
   const complete = actor.university && actor.degree && actor.semester;
   return (
-    <div className="container-page grid items-start gap-6 pt-8 lg:grid-cols-[1fr_2fr]">
+    <div className="container-page container-reading page-section section-grid grid items-start lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
       <aside className="card role-detail-aside space-y-4">
         <CompanyLogo company={row.company} size={56} />
         <div><h2 className="detail-title">{row.title}</h2><p className="text-muted">{row.company.name}</p></div>

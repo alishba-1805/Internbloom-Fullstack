@@ -2,6 +2,8 @@
 
 Record an MP4 at 720p or higher with all three members speaking. If the portal requires a Drive link, set sharing to Anyone with the link, Viewer, and test the link in a private browser before submission. The proposed filename is `Project_G41_Video.mp4`. Confirm the filename with the instructor. Start the verified local viewer with `npx prisma studio --hostname 127.0.0.1`.
 
+See the [assigned responsibility areas](../README.md#team-responsibilities). Confirm each member’s actual work before describing it on camera.
+
 Start with a dedicated synthetic database and an open listing that neither demo student has applied to. Set up separate browser profiles for the student, employer and admin. Use a seed account for each role and keep login secrets, session cookies and database URLs out of the recording.
 
 | Time | Speaker | What to show and say |
@@ -31,8 +33,8 @@ Start with a dedicated synthetic database and an open listing that neither demo 
 |---|---|---|
 | Alishba | [prisma/schema.prisma:37](../prisma/schema.prisma#L37), [123](../prisma/schema.prisma#L123), [134](../prisma/schema.prisma#L134) | Role field, relation fields, join and compound indexes |
 | Alishba | [lib/prisma.ts:5](../lib/prisma.ts#L5), [auth.ts:12](../auth.ts#L12), [auth.ts:45](../auth.ts#L45) | Shared client, bcrypt comparison and JWT callbacks |
-| Alishba | [proxy.ts:7](../proxy.ts#L7), [lib/auth.ts:24](../lib/auth.ts#L24), [app/api/internships/[id]/route.ts:9](../app/api/internships/%5Bid%5D/route.ts#L9) | Matcher and redirect, current database role, protected PATCH |
-| Amna | [Homepage](../app/page.tsx#L14), [CareerScene](../components/CareerScene.tsx#L9), [journey styles](../app/career-universe.css#L243) | Search, live field links, CSS perspective, scroll-linked progress and reduced motion |
+| Alishba | [proxy.ts:40](../proxy.ts#L40), [lib/auth.ts:24](../lib/auth.ts#L24), [app/api/internships/[id]/route.ts:9](../app/api/internships/%5Bid%5D/route.ts#L9) | Matcher and redirect, current database role, protected PATCH |
+| Amna | [Homepage](../app/page.tsx#L14), [CareerScene](../components/CareerScene.tsx#L9), [journey styles](../app/career-universe.css#L250) | Search, live field links, CSS perspective, scroll-linked progress and reduced motion |
 | Amna | [app/employer/company/page.tsx:10](../app/employer/company/page.tsx#L10), [components/dashboard/CompanyEditor.tsx:9](../components/dashboard/CompanyEditor.tsx#L9) | Direct assigned-company read, reusable form fields and feedback |
 | Amna | [lib/companies.ts:59](../lib/companies.ts#L59), [lib/companies.ts:70](../lib/companies.ts#L70) | Company update, logo validation and persistence |
 | Hafsa | [ProfileEditor:23](../components/dashboard/ProfileEditor.tsx#L23), [CV route:10](../app/api/profile/cv/route.ts#L10), [importCv:167](../lib/cv-import.ts#L167), [saveProfile:64](../app/actions/mutations.ts#L64) | Preview, student and origin checks, bounded parsing and explicit save |

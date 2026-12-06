@@ -1,14 +1,15 @@
-import { NextResponse } from "next/server";
+import { NextResponse, type NextFetchEvent, type NextMiddleware, type NextRequest } from "next/server";
+import type { NextAuthRequest } from "next-auth";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { validId } from "@/lib/validation";
 import { canOpen, safeCallback } from "@/lib/session-paths";
 
-export const proxy = auth(async (request) => {
+const withPageSession: (handler: (request: NextAuthRequest) => Promise<Response>) => NextMiddleware = auth;
+const readPageSession = withPageSession(async (request) => {
   const { pathname, search, origin } = request.nextUrl;
   const identity = request.auth?.user;
   const isAuthPage = pathname === "/login" || pathname === "/register";
-  if (request.method !== "GET" && request.method !== "HEAD") return NextResponse.next();
 
   if (isAuthPage) {
     if (identity && !request.nextUrl.searchParams.has("expired")) {
@@ -35,6 +36,16 @@ export const proxy = auth(async (request) => {
   }
   return NextResponse.next();
 });
+
+export async function proxy(request: NextRequest, event: NextFetchEvent) {
+  // Server Actions enforce their own permissions.
+  if (request.method !== "GET" && request.method !== "HEAD") return NextResponse.next();
+  const response = await readPageSession(request, event);
+  // Background page requests can finish after logout. Keep this session check
+  // read-only so a late response cannot restore the session cookie.
+  response?.headers.delete("set-cookie");
+  return response;
+}
 
 export const config = {
   matcher: ["/dashboard/:path*", "/admin/:path*", "/employer/:path*", "/apply", "/login", "/register"],

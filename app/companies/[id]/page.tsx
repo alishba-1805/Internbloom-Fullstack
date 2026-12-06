@@ -35,11 +35,11 @@ export default async function CompanyPage({ params }: Props) {
         </div>
       </div>
     </header>
-    <div className="container-page company-profile-about grid gap-8 pt-8 md:grid-cols-2">
+    <div className="container-page company-profile-about page-section section-grid grid md:grid-cols-2">
       <section><h2 className="detail-title">About the company</h2><p className="leading-7">{company.description}</p></section>
       <section><h2 className="detail-title">Working environment</h2><p className="leading-7">{company.culture}</p></section>
     </div>
-    <section className="container-page pt-12">
+    <section className="container-page page-section">
       <div className="section-top"><h2>Open internships</h2></div>
       {company.internships.length ?
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">

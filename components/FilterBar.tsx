@@ -16,7 +16,7 @@ export default function FilterBar({ values }: { values: SearchValues }) {
         <Select name="paid" label="Stipend" initial={values.paid} options={[["paid", "Paid"], ["unpaid", "Unpaid"]]} empty="Any stipend" />
         <Select name="sort" label="Sort by" initial={values.sort} options={[["stipend", "Highest stipend"], ["deadline", "Closing soon"]]} empty="Most recent" />
       </div>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-3">
         <button type="submit" className="btn btn-primary grow">Search</button>
         <Link href="/internships" className="btn btn-secondary">Reset</Link>
       </div>

@@ -302,6 +302,7 @@ test("public and student pages, responsive navigation, login feedback, and callb
   await expect(page).toHaveURL(`${origin}/dashboard/saved`);
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(page).toHaveURL(`${origin}/`);
+  await expect.poll(async () => (await page.request.get("/api/profile")).status()).toBe(401);
   await go(page, "/register", /Create your student account/);
   await page.getByLabel("Full name").fill("Browser Registration QA");
   await page.getByLabel("Email address").fill(`browser-${Date.now()}@internbloom.example`);

@@ -72,7 +72,8 @@
   }
 
   .workspace {
-    @apply grid max-w-[84rem] items-start gap-6 pt-6 lg:grid-cols-[205px_minmax(0,1fr)] lg:pt-8 xl:grid-cols-[235px_minmax(0,1fr)];
+    @apply grid items-start pt-6 lg:grid-cols-[minmax(13.5rem,16rem)_minmax(0,1fr)] lg:pt-8;
+    gap: clamp(1.25rem, 2.4vw, 2.5rem);
     --workspace-accent: #dfbbff;
     --workspace-tint: #2c1941;
   }
@@ -81,7 +82,7 @@
   .workspace[data-area="admin"] { --workspace-accent: #ffb7e5; --workspace-tint: #392039; }
 
   .workspace-sidebar {
-    @apply rounded-2xl border border-line p-4 text-forest lg:sticky lg:top-24 lg:p-5;
+    @apply rounded-2xl border border-line p-4 text-forest lg:sticky lg:top-24 lg:p-6;
     background: linear-gradient(145deg, var(--workspace-tint), #131021);
   }
 
@@ -110,7 +111,7 @@
   }
 
   .workspace-heading {
-    @apply mb-6 mt-3 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line p-5 md:p-7;
+    @apply mb-7 mt-3 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line p-5 md:p-7;
     background: linear-gradient(120deg, var(--workspace-tint), #171226 75%);
   }
 
@@ -146,7 +147,7 @@
   }
 
   .table-frame th, .table-frame td {
-    @apply px-4 py-3 align-top;
+    @apply px-4 py-3 align-top lg:px-5 lg:py-4;
   }
 
   .table-frame tbody tr {

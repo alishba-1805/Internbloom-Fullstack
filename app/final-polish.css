@@ -1,7 +1,9 @@
 @layer components {
-  .container-page { max-width: 82rem; }
-  .career-hero-grid { max-width: 76rem; }
-  .workspace.container-page { max-width: 91rem; }
+  .container-wide, .workspace.container-page, .catalog-layout { --page-width: 100rem; }
+  .career-hero-grid { --page-width: 86rem; }
+  .container-reading { --page-width: 76rem; }
+  .page-section { padding-block-start: clamp(2rem, 4vw, 4rem); }
+  .section-grid { gap: clamp(1rem, 2vw, 2rem); }
   .career-home { position: relative; isolation: isolate; }
   .geometry-layer {
     position: absolute;
@@ -34,12 +36,20 @@
   .journey-line a { display: inline-flex; margin-top: .7rem; color: var(--color-leaf); font-weight: 650; text-decoration: underline; text-underline-offset: .2rem; }
   .journey-line li { min-height: 9.5rem; }
   .career-journey { gap: clamp(1.3rem, 5vw, 5rem); }
-  .catalog-results .opportunity-card { padding: clamp(1.1rem, 2vw, 1.5rem); }
-  .catalog-results-head { border-bottom: 1px solid var(--color-line); padding-bottom: .65rem; }
+  .catalog-results-head { border-bottom: 1px solid var(--color-line); padding-block-end: .9rem; }
+  .catalog-results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: clamp(1rem, 2vw, 2rem);
+  }
+  .opportunity-card { overflow-wrap: anywhere; }
+  .opportunity-card .opportunity-company { min-width: 0; }
+  .opportunity-card:focus-within { border-color: #9e6088; }
   .company-directory { column-gap: clamp(1.5rem, 4vw, 4rem); }
-  .company-directory article { max-width: 65ch; }
+  .company-directory article { max-width: none; }
+  .company-directory article > p { max-width: 65ch; }
   .site-footer { position: relative; isolation: isolate; overflow: clip; }
-  .footer-grid { display: grid; gap: 2rem; padding-block: clamp(2rem, 4vw, 3.75rem); }
+  .footer-grid { display: grid; gap: clamp(1.5rem, 3vw, 3rem); padding-block: clamp(2rem, 4vw, 4rem); }
   .footer-grid h2 { margin-bottom: .65rem; font-size: .95rem; font-weight: 700; }
   .footer-grid ul { display: grid; gap: .6rem; }
   .footer-grid nav a, .footer-grid address a { color: var(--color-muted); text-decoration: underline; text-underline-offset: .2rem; }
@@ -50,19 +60,15 @@
   .legal-copy h2 { margin-block: 1.5rem .45rem; font-weight: 700; font-size: 1.3rem; }
   .legal-copy p + p, .legal-copy address + p { margin-top: .9rem; }
   .legal-copy a { color: var(--color-leaf); text-decoration: underline; text-underline-offset: .2rem; }
-  .profile-layout { display: grid; gap: 1.25rem; align-items: start; }
+  .profile-layout { display: grid; gap: clamp(1rem, 2vw, 2rem); align-items: start; }
   .profile-suggestions { padding-top: .85rem; border-top: 1px solid var(--color-line); }
 
-  @media (min-width: 48rem) {
-    .footer-grid { grid-template-columns: 1.3fr 1.1fr .8fr .8fr; }
+  @media (min-width: 36rem) {
+    .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (min-width: 64rem) {
-    .legal-copy { padding-block: 2.25rem; }
-  .legal-copy > * { max-width: 66ch; line-height: 1.7; }
-  .legal-copy h2 { margin-block: 1.5rem .45rem; font-weight: 700; font-size: 1.3rem; }
-  .legal-copy p + p, .legal-copy address + p { margin-top: .9rem; }
-  .legal-copy a { color: var(--color-leaf); text-decoration: underline; text-underline-offset: .2rem; }
-  .profile-layout { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.15fr) repeat(2, minmax(0, .75fr)); }
+    .profile-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
